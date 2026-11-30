@@ -1,1 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f1f7ff">
+  <title>TypeDesk Admin Panel</title>
 
+  <link rel="stylesheet" href="admin.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+</head>
+
+<body>
+
+<div class="admin-shell">
+
+  <aside class="admin-sidebar">
+    <div class="admin-brand">
+      <div class="admin-brand-mark">T</div>
+      <span>TypeDesk</span>
+    </div>
+
+    <div class="admin-label">ADMINISTRATION</div>
+
+    <nav class="admin-nav">
+      <button class="active" data-view="overview">▦ Overview</button>
+      <button data-view="users">♙ Users</button>
+      <button data-view="tasks">▤ Typing Tasks</button>
+      <button data-view="passages">▧ Passages</button>
+      <button data-view="rewards">◇ Rewards</button>
+      <button data-view="withdrawals">⇄ Withdrawals</button>
+    </nav>
+
+    <div class="admin-sidebar-bottom">
+      <div class="admin-user-card">
+        <strong id="adminEmail">Loading...</strong>
+        <small>Super Admin</small>
+      </div>
+      <button class="admin-logout" id="logoutBtn">Logout</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+
+    <header class="admin-topbar">
+      <div>
+        <div class="admin-eyebrow">TYPEDESK CONTROL CENTER</div>
+        <h1 id="pageTitle">Overview</h1>
+        <p id="pageSubtitle">Manage your TypeDesk platform.</p>
+      </div>
+
+      <div class="admin-top-actions">
+        <button class="admin-refresh" id="refreshBtn">↻ Refresh</button>
+      </div>
+    </header>
+
+    <div class="admin-status" id="adminStatus" role="status"></div>
+
+    <!-- OVERVIEW -->
+    <section class="admin-view active" id="view-overview">
+
+      <div class="admin-stats">
+        <div class="admin-stat">
+          <span class="admin-stat-label">Total Users</span>
+          <strong class="admin-stat-value" id="totalUsers">—</strong>
+          <small class="admin-stat-note">Registered accounts</small>
+        </div>
+
+        <div class="admin-stat">
+          <span class="admin-stat-label">Typing Tasks</span>
+          <strong class="admin-stat-value" id="totalTasks">—</strong>
+          <small class="admin-stat-note">Available tasks</small>
+        </div>
+
+        <div class="admin-stat">
+          <span class="admin-stat-label">Passages</span>
+          <strong class="admin-stat-value" id="totalPassages">—</strong>
+          <small class="admin-stat-note">Typing passages</small>
+        </div>
+
+        <div class="admin-stat">
+          <span class="admin-stat-label">Withdrawal Requests</span>
+          <strong class="admin-stat-value" id="totalWithdrawals">—</strong>
+          <small class="admin-stat-note">All requests</small>
+        </div>
+      </div>
+
+      <div class="admin-section-heading">
+        <div>
+          <h2>Platform Overview</h2>
+          <p>Live information from your database.</p>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <div id="overviewContent" class="admin-loading">
+          Loading platform information...
+        </div>
+      </div>
+
+    </section>
+
+    <!-- USERS -->
+    <section class="admin-view" id="view-users">
+      <div class="admin-section-heading">
+        <div>
+          <h2>Users</h2>
+          <p>View registered TypeDesk accounts.</p>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <div class="admin-toolbar">
+          <input class="admin-search" id="userSearch"
+            type="search" placeholder="Search users...">
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Email / ID</th>
+                <th>Joined</th>
+              </tr>
+            </thead>
+            <tbody id="usersTable">
+              <tr><td colspan="3" class="admin-empty">Loading users...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="admin-view" id="view-tasks">
+      <div class="admin-section-heading">
+        <div>
+          <h2>Typing Tasks</h2>
+          <p>Create and manage typing tasks.</p>
+        </div>
+        <button class="admin-primary" id="addTaskBtn">+ Add Task</button>
+      </div>
+
+      <div class="admin-panel">
+        <div class="admin-toolbar">
+          <input class="admin-search" id="taskSearch"
+            type="search" placeholder="Search tasks...">
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Pages</th>
+                <th>Time</th>
+                <th>Points</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="tasksTable">
+              <tr><td colspan="7" class="admin-empty">Loading tasks...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASSAGES -->
+    <section class="admin-view" id="view-passages">
+      <div class="admin-section-heading">
+        <div>
+          <h2>Typing Passages</h2>
+          <p>Manage typing practice passages.</p>
+        </div>
+        <button class="admin-primary" id="addPassageBtn">+ Add Passage</button>
+      </div>
+
+      <div class="admin-panel">
+        <div class="admin-toolbar">
+          <input class="admin-search" id="passageSearch"
+            type="search" placeholder="Search passages...">
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Difficulty</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="passagesTable">
+              <tr><td colspan="5" class="admin-empty">Loading passages...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- REWARDS -->
+    <section class="admin-view" id="view-rewards">
+      <div class="admin-section-heading">
+        <div>
+          <h2>Rewards</h2>
+          <p>Manage the rewards catalogue.</p>
+        </div>
+        <button class="admin-primary" id="addRewardBtn">+ Add Reward</button>
+      </div>
+
+      <div class="admin-panel">
+        <div class="admin-toolbar">
+          <input class="admin-search" id="rewardSearch"
+            type="search" placeholder="Search rewards...">
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Code</th>
+                <th>Type</th>
+                <th>Points</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="rewardsTable">
+              <tr><td colspan="6" class="admin-empty">Loading rewards...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- WITHDRAWALS -->
+    <section class="admin-view" id="view-withdrawals">
+      <div class="admin-section-heading">
+        <div>
+          <h2>Withdrawals</h2>
+          <p>Review user withdrawal requests.</p>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Request ID</th>
+                <th>User</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="withdrawalsTable">
+              <tr><td colspan="5" class="admin-empty">Loading requests...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- CREATE / EDIT MODAL -->
+<div class="admin-modal" id="adminModal">
+  <div class="admin-modal-card">
+    <div class="admin-modal-head">
+      <h2 id="modalTitle">Add Item</h2>
+      <button class="admin-modal-close" id="modalCloseBtn">×</button>
+    </div>
+
+    <form id="adminForm">
+      <div id="modalFields" class="admin-form-grid"></div>
+
+      <div class="admin-form-actions">
+        <button type="button" class="admin-secondary" id="modalCancelBtn">
+          Cancel
+        </button>
+        <button type="submit" class="admin-primary" id="modalSaveBtn">
+          Save
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
