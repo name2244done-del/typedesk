@@ -150,4 +150,5 @@
   (async()=>{try{if(!(await sessionCheck()))return;await loadTasks();await refresh();}catch(e){console.error(e);setStatus(e.message||'Dashboard could not load. Refresh and try again.','error');}})();
 })();
 </script>
+<script src="admin-access.js"></script>
 </body></html>
