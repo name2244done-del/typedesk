@@ -62,4 +62,5 @@
  (async()=>{if(!(await authCheck()))return;$('taskTitle').textContent=taskId?'Challenge ready':'Free '+mode+' practice ready';$('passage').textContent='Your passage will appear after you press Start Test.';$('hint').textContent='No score is sent from the browser. The server checks your text and calculates the final result.';$('startBtn').disabled=false;})();
 })();
 </script>
+  <script src="/pwa.js"></script>
 </body></html>
