@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "TypeDesk — Typing Practice",
+  "short_name": "TypeDesk",
+  "description": "Practice typing, improve speed and accuracy.",
+  "start_url": "/dashboard.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f8ff",
+  "theme_color": "#3478f6",
+  "icons": [
+    {
+      "src": "/icons/typedesk.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
