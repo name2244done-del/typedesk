@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#edf7ff">
+<meta name="description" content="Read company research and practise typing with TypeDesk.">
+<title>Company Research | TypeDesk</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="research.css">
+<link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+<main class="research-shell">
+  <header class="research-topbar">
+    <a class="research-brand" href="dashboard.html"><span>T</span> TypeDesk</a>
+    <a class="back-dashboard" href="dashboard.html">← Dashboard</a>
+  </header>
+  <section class="research-hero">
+    <div class="research-hero-copy">
+      <span class="research-eyebrow">TYPEDESK LEARNING LIBRARY</span>
+      <h1>Read ideas.<br><span>Build knowledge.</span></h1>
+      <p>Explore company research, understand new ideas and turn what you read into focused typing practice.</p>
+      <div class="research-hero-pills"><span>◉ Read</span><span>⌨ Type</span><span>↗ Improve</span></div>
+    </div>
+    <div class="research-hero-art" aria-hidden="true"><div class="paper-sheet"><i></i><i></i><i></i><b>R</b></div><span class="orbit-dot"></span><span class="sparkle">✦</span></div>
+  </section>
+  <section class="library-section">
+    <div class="library-heading"><div><span class="research-eyebrow">EXPLORE THE LIBRARY</span><h2>Company Research Papers</h2><p>Choose a paper to read, then practise typing its content.</p></div><span id="paperCount" class="paper-count">Loading…</span></div>
+    <label class="search-wrap"><span>⌕</span><input id="paperSearch" type="search" placeholder="Search papers or companies…" autocomplete="off"></label>
+    <div id="libraryStatus" class="library-status" role="status">Loading research papers…</div>
+    <div id="paperGrid" class="paper-grid"></div>
+  </section>
+  <section id="reader" class="reader-panel" hidden>
+    <div class="reader-toolbar"><span class="research-eyebrow">PAPER READER</span><button id="closeReader" type="button">✕ Close</button></div>
+    <div class="reader-meta"><span id="readerCategory">Company Research</span><span id="readerDifficulty">Intermediate</span></div>
+    <h2 id="readerTitle"></h2>
+    <div id="readerText" class="reader-text"></div>
+    <div class="reader-actions"><p>Finished reading? Practise typing this exact paper passage.</p><a id="practicePaper" class="practice-paper-btn" href="#">⌨ Practise this paper <span>→</span></a></div>
+  </section>
+  <footer class="research-footer">TypeDesk · Learn something new with every typing session.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="research.js"></script>
+<script src="/pwa.js"></script>
+</body></html>
