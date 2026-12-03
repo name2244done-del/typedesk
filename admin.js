@@ -578,7 +578,7 @@ const formDefinitions = {
     title: "Typing Task",
     fields: [
       { name: "title", label: "Task Title", type: "text", required: true },
-      { name: "category", label: "Category (use Company Research)", type: "text", defaultValue: "Company Research" },
+      { name: "category", label: "Category", type: "text" },
       { name: "pages", label: "Pages", type: "number", required: true, min: 1 },
       { name: "time_limit_minutes", label: "Time Limit (Minutes)", type: "number", required: true, min: 1 },
       { name: "points_reward", label: "Points Reward", type: "number", min: 0 },
@@ -591,7 +591,7 @@ const formDefinitions = {
     title: "Company Research Paper",
     fields: [
       { name: "title", label: "Paper Title", type: "text", required: true },
-      { name: "category", label: "Category", type: "text" },
+      { name: "category", label: "Company / Category", type: "text", defaultValue: "Company Research" },
       {
         name: "difficulty",
         label: "Difficulty",
