@@ -3,7 +3,7 @@
 <head>
   <link rel="manifest" href="/manifest.webmanifest">
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f3f7ff">
-  <title>Typing Practice | TypeDesk</title><link rel="stylesheet" href="styles.css">
+  <title>Research Paper Typing | TypeDesk</title><link rel="stylesheet" href="styles.css">
   <style>
     *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px;font-family:Inter,Arial,sans-serif;color:#19345a;background:radial-gradient(circle at 10% 5%,#dceaff 0,transparent 32%),radial-gradient(circle at 90% 90%,#e2efff 0,transparent 35%),#f4f8ff}
     .practice-shell{max-width:1050px;margin:16px auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.brand{font-size:23px;font-weight:800;color:#2469db}.back-link{color:#3478f6;font-size:14px;font-weight:700;padding:11px 16px;border:1px solid #dce8fa;border-radius:12px;background:#ffffffcc;text-decoration:none}
@@ -16,7 +16,7 @@
 <body><main class="practice-shell">
   <header class="topbar"><div class="brand">TypeDesk</div><a class="back-link" href="dashboard.html">← Dashboard</a></header>
   <section class="practice-card">
-    <div class="heading"><div><p class="eyebrow">Typing workspace</p><h1>Typing Practice</h1><p id="taskTitle">Checking your session...</p></div><span class="live-label">● Practice session</span></div>
+    <div class="heading"><div><p class="eyebrow">Company research workspace</p><h1>Research Paper Typing</h1><p id="taskTitle">Checking your session...</p></div><span class="live-label">● Practice session</span></div>
     <div class="stats-grid"><div class="stat-card"><span class="stat-label">Time Left</span><strong class="stat-value" id="timer">01:00</strong></div><div class="stat-card"><span class="stat-label">Typing Speed</span><strong class="stat-value" id="wpm">0</strong> <small>WPM</small></div><div class="stat-card"><span class="stat-label">Accuracy</span><strong class="stat-value" id="accuracy">100%</strong></div></div>
     <div class="progress-info"><span>Typing progress</span><span id="progressText">0%</span></div><div class="progress-track"><span id="progressBar"></span></div>
     <p class="section-label">PASSAGE TO TYPE</p><div class="passage" id="passage">Press Start to load your passage.</div>
@@ -33,7 +33,7 @@
  const config=window.TYPEDESK_SUPABASE_CONFIG,$=id=>document.getElementById(id);
  if(!config||!config.url||!config.publishableKey||!window.supabase){$('taskTitle').textContent='Configuration unavailable.';$('notice').textContent='Refresh the page or contact support.';return;}
  const db=window.supabase.createClient(config.url,config.publishableKey),params=new URLSearchParams(location.search);
- const taskId=params.get('task')||params.get('id'),mode=taskId?'paragraphs':(params.get('mode')||'free');
+ const taskId=params.get('task')||params.get('id'),passageId=params.get('passage'),mode=(taskId||passageId)?'paragraphs':(params.get('mode')||'free');
  let sessionId=null,passageText='',duration=60,timeLeft=60,started=false,finished=false,timer=null,startAt=0;
  const input=$('typingInput');
  function timerText(){const m=Math.floor(timeLeft/60),s=timeLeft%60;$('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
@@ -41,7 +41,7 @@
  async function authCheck(){const {data,error}=await db.auth.getSession();if(error||!data.session){location.replace('login.html');return false;}return true;}
  async function startSession(){
    $('notice').textContent='Creating a secure practice session...';$('startBtn').disabled=true;$('restartBtn').disabled=true;
-   const {data,error}=await db.rpc('start_typing_session',{p_task_id:taskId||null,p_passage_id:null,p_mode:mode});
+   const {data,error}=await db.rpc('start_typing_session',{p_task_id:taskId||null,p_passage_id:passageId||null,p_mode:mode});
    if(error){$('notice').textContent=error.message||'Could not start the practice session.';$('startBtn').disabled=false;return;}
    const s=Array.isArray(data)?data[0]:data;if(!s){$('notice').textContent='The server did not return a practice passage.';$('startBtn').disabled=false;return;}
    sessionId=s.session_id;passageText=s.passage_content;duration=Number(s.time_limit_seconds||60);timeLeft=duration;started=true;finished=false;startAt=Date.now();
@@ -59,7 +59,7 @@
    $('saveStatus').textContent='✓ Saved securely · +'+r.points_earned+' points · Balance: '+r.total_points+' points · Streak: '+r.current_streak+' days';$('startBtn').disabled=false;$('startBtn').textContent='Start New Test';$('restartBtn').disabled=false;started=false;
  }
  input.addEventListener('input',updateLive);$('startBtn').addEventListener('click',startSession);$('finishBtn').addEventListener('click',finish);$('restartBtn').addEventListener('click',startSession);
- (async()=>{if(!(await authCheck()))return;$('taskTitle').textContent=taskId?'Challenge ready':'Free '+mode+' practice ready';$('passage').textContent='Your passage will appear after you press Start Test.';$('hint').textContent='No score is sent from the browser. The server checks your text and calculates the final result.';$('startBtn').disabled=false;})();
+ (async()=>{if(!(await authCheck()))return;$('taskTitle').textContent=taskId?'Challenge ready':(passageId?'Research paper ready':'Free '+mode+' practice ready');$('passage').textContent='Your passage will appear after you press Start Test.';$('hint').textContent='No score is sent from the browser. The server checks your text and calculates the final result.';$('startBtn').disabled=false;})();
 })();
 </script>
   <script src="/pwa.js"></script>
