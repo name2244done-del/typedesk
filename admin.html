@@ -28,7 +28,7 @@
       <button class="active" data-view="overview">▦ Overview</button>
       <button data-view="users">♙ Users</button>
       <button data-view="tasks">▤ Typing Tasks</button>
-      <button data-view="passages">▧ Passages</button>
+      <button data-view="passages">▧ Research Papers</button>
       <button data-view="rewards">◇ Rewards</button>
       <button data-view="withdrawals">⇄ Withdrawals</button>
     </nav>
@@ -75,9 +75,9 @@
         </div>
 
         <div class="admin-stat">
-          <span class="admin-stat-label">Passages</span>
+          <span class="admin-stat-label">Research Content</span>
           <strong class="admin-stat-value" id="totalPassages">—</strong>
-          <small class="admin-stat-note">Typing passages</small>
+          <small class="admin-stat-note">Managed reading content</small>
         </div>
 
         <div class="admin-stat">
@@ -175,31 +175,31 @@
     <section class="admin-view" id="view-passages">
       <div class="admin-section-heading">
         <div>
-          <h2>Typing Passages</h2>
-          <p>Manage typing practice passages.</p>
+          <h2>Company Research Papers</h2>
+          <p>Add and manage research content that members can read and type.</p>
         </div>
-        <button class="admin-primary" id="addPassageBtn">+ Add Passage</button>
+        <button class="admin-primary" id="addPassageBtn">+ Add Research Paper</button>
       </div>
 
       <div class="admin-panel">
         <div class="admin-toolbar">
           <input class="admin-search" id="passageSearch"
-            type="search" placeholder="Search passages...">
+            type="search" placeholder="Search research papers...">
         </div>
 
         <div class="admin-table-wrap">
           <table class="admin-table">
             <thead>
               <tr>
-                <th>Title</th>
-                <th>Category</th>
-                <th>Difficulty</th>
+                <th>Paper Title</th>
+                <th>Company / Category</th>
+                <th>Level</th>
                 <th>Status</th>
                 <th>Action</th>
               </tr>
             </thead>
             <tbody id="passagesTable">
-              <tr><td colspan="5" class="admin-empty">Loading passages...</td></tr>
+              <tr><td colspan="5" class="admin-empty">Loading research papers...</td></tr>
             </tbody>
           </table>
         </div>

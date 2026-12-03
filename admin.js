@@ -29,7 +29,7 @@ const pageInfo = {
   overview: ["Overview", "Manage your TypeDesk platform."],
   users: ["Users", "View registered TypeDesk accounts."],
   tasks: ["Typing Tasks", "Manage typing challenges."],
-  passages: ["Passages", "Manage typing practice passages."],
+  passages: ["Research Papers", "Manage company research reading and typing content."],
   rewards: ["Rewards", "Manage the rewards catalogue."],
   withdrawals: ["Withdrawals", "Review user withdrawal requests."]
 };
@@ -413,7 +413,7 @@ function renderTasks() {
 ========================================= */
 
 async function loadPassages() {
-  setLoading("passagesTable", "Loading passages...");
+  setLoading("passagesTable", "Loading research papers...");
 
   const result = await adminAPI("passages");
 
@@ -433,7 +433,7 @@ function renderPassages() {
 
   if (!filtered.length) {
     $("passagesTable").innerHTML =
-      `<tr><td colspan="5" class="admin-empty">No passages found.</td></tr>`;
+      `<tr><td colspan="5" class="admin-empty">No research papers found.</td></tr>`;
     return;
   }
 
@@ -588,10 +588,10 @@ const formDefinitions = {
   },
 
   passage: {
-    title: "Typing Passage",
+    title: "Company Research Paper",
     fields: [
-      { name: "title", label: "Passage Title", type: "text", required: true },
-      { name: "category", label: "Category", type: "text" },
+      { name: "title", label: "Paper Title", type: "text", required: true },
+      { name: "category", label: "Company / Category", type: "text", defaultValue: "Company Research" },
       {
         name: "difficulty",
         label: "Difficulty",
@@ -600,7 +600,7 @@ const formDefinitions = {
       },
       {
         name: "passage_text",
-        label: "Passage Text (Minimum 30 Characters)",
+        label: "Research Paper Text (Minimum 30 Characters)",
         type: "textarea",
         full: true,
         required: true
@@ -648,7 +648,7 @@ function openModal(type, record = null) {
   $("modalFields").innerHTML =
     definition.fields.map((field) => {
 
-      const value = record?.[field.name] ?? "";
+      const value = record?.[field.name] ?? field.defaultValue ?? "";
 
       if (field.type === "checkbox") {
         return `

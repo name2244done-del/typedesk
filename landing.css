@@ -916,3 +916,18 @@
     transition: none !important;
   }
 }
+
+/* COMPANY RESEARCH LANDING FEATURE */
+.landing-research-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:260px;padding:30px;border:1px solid rgba(255,255,255,.95);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(226,241,255,.88));box-shadow:0 18px 45px rgba(48,105,180,.10);transition:.2s}
+.landing-research-card:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(48,105,180,.16)}
+.landing-research-icon{width:52px;height:52px;display:grid;place-items:center;margin-bottom:18px;border-radius:16px;background:#e1f1ff;color:#2877e6;font-size:26px}
+.landing-research-label{color:#3478f6;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.landing-research-card strong{margin-top:8px;color:#17365f;font-size:22px}
+.landing-research-card small{max-width:350px;margin-top:8px;color:#7185a2;font-size:12px;line-height:1.7}
+.landing-research-link{display:flex;gap:8px;align-items:center;margin-top:20px;color:#176fe0;font-size:11px;font-weight:800}
+.research-feature-banner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;min-height:270px;padding:38px 44px;border:1px solid white;border-radius:26px;background:linear-gradient(115deg,#fff,#e5f2ff);box-shadow:0 18px 45px rgba(48,105,180,.09)}
+.research-feature-banner h2{margin:10px 0;color:#17365f;font-size:clamp(28px,4vw,38px);line-height:1.15}
+.research-feature-banner p{max-width:500px;color:#7185a2;font-size:13px;line-height:1.7}
+.research-feature-illustration{width:170px;height:170px;flex-shrink:0;display:grid;place-items:center;border:1px solid #d7e8fc;border-radius:38px;background:linear-gradient(145deg,#eaf6ff,#dfeaff);color:#3478f6;font-size:85px;font-weight:900;transform:rotate(8deg)}
+.research-feature-illustration i{position:absolute;top:15px;right:15px;font-size:22px;font-style:normal}
+@media(max-width:700px){.research-feature-banner{padding:25px;min-height:240px}.research-feature-illustration{position:absolute;right:-40px;opacity:.22}.research-feature-banner>div:first-child{position:relative;z-index:1;max-width:90%}.landing-research-card{min-height:230px}}
