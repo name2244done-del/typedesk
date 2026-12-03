@@ -15,8 +15,7 @@
     <div class="nav-label">WORKSPACE</div>
     <nav class="side-nav" aria-label="Main navigation">
       <a class="nav-item active" href="#overview"><span>⌂</span> Dashboard</a>
-      <a class="nav-item" href="#practice"><span>⌨</span> Typing Practice</a>
-      <a class="nav-item" href="#challenges"><span>⚡</span> Challenges</a>
+      <a class="nav-item" href="research.html"><span>▤</span> Company Research</a>
       <a class="nav-item" href="#analytics"><span>▤</span> Analytics</a>
       <a class="nav-item" href="#goals"><span>🎯</span> Goals</a>
       <a class="nav-item" href="rewards.html"><span>✧</span> Rewards</a>
@@ -28,9 +27,9 @@
   </aside>
   <main class="main-area">
     <header class="topbar">
-      <div><div class="eyebrow">WORKSPACE OVERVIEW</div><div class="topbar-title">Dashboard</div><p class="topbar-subtitle">Track your progress and improve your typing skills.</p></div>
+      <div><div class="eyebrow">WORKSPACE OVERVIEW</div><div class="topbar-title">Dashboard</div><p class="topbar-subtitle">Read company research and improve your typing skills.</p></div>
       <div class="topbar-actions">
-        <a class="quick-practice-btn" href="typing.html?mode=free"><span>⌨</span> Quick Practice <span>→</span></a>
+        <a class="quick-practice-btn research-cta" href="research.html"><span>▤</span> Explore Research <span>→</span></a>
         <div class="top-user"><div class="avatar-circle" id="userAvatar">U</div><div class="top-user-info"><strong id="userName">Loading...</strong><span>Member</span></div></div>
       </div>
     </header>
@@ -44,19 +43,13 @@
           <article class="stat-card"><div class="stat-icon green">✦</div><div><span class="stat-label">Personal Best</span><strong class="stat-value"><span id="metricBestWpm">0</span> <small>WPM</small></strong><span class="stat-note">Highest recorded speed</span></div></article>
           <article class="stat-card"><div class="stat-icon blue">◇</div><div><span class="stat-label">Available Points</span><strong class="stat-value" id="kpiPoints">0</strong><span class="stat-note">Your reward balance</span></div></article>
         </section>
-        <section class="section-block" id="practice">
-          <div class="section-heading"><div><span class="eyebrow">CHOOSE YOUR STYLE</span><h2>Typing Practice</h2></div></div>
-          <div class="practice-grid">
-            <a class="practice-card" href="typing.html?mode=words"><span class="practice-icon">⌨</span><strong>Words</strong><small>Build your typing basics</small><span class="card-arrow">→</span></a>
-            <a class="practice-card" href="typing.html?mode=sentences"><span class="practice-icon">☷</span><strong>Sentences</strong><small>Improve your flow</small><span class="card-arrow">→</span></a>
-            <a class="practice-card" href="typing.html?mode=paragraphs"><span class="practice-icon">▤</span><strong>Paragraphs</strong><small>Practice longer passages</small><span class="card-arrow">→</span></a>
-            <a class="practice-card" href="typing.html?mode=free"><span class="practice-icon">✎</span><strong>Free Practice</strong><small>Start a free session</small><span class="card-arrow">→</span></a>
-          </div>
-          <p class="feature-note">Each practice session uses a server-issued passage and server-calculated score.</p>
-        </section>
-        <section class="section-block" id="challenges">
-          <div class="section-heading"><div><span class="eyebrow">PRACTICE AND EARN</span><h2>Typing Challenges</h2></div><span class="live-label"><i></i> LIVE TASKS</span></div>
-          <div class="task-grid" id="taskList"><p class="empty-state">Loading challenges...</p></div>
+        <section class="section-block company-research-block" id="company-research">
+          <div class="section-heading"><div><span class="eyebrow">READ • LEARN • TYPE</span><h2>Company Research</h2></div><span class="live-label"><i></i> LEARNING LIBRARY</span></div>
+          <a class="research-feature-card" href="research.html">
+            <div class="research-feature-icon">▤</div>
+            <div class="research-feature-copy"><span class="research-feature-kicker">RESEARCH PAPERS</span><strong>Explore company research papers</strong><p>Read about technology, innovation and companies, then practise typing what you learn.</p><span class="research-feature-action">Open Research Library <b>→</b></span></div>
+            <div class="research-feature-art" aria-hidden="true"><span>R</span><i>✦</i><i>⌕</i></div>
+          </a>
         </section>
         <section class="section-block" id="analytics">
           <div class="section-heading"><div><span class="eyebrow">PERFORMANCE TRACKER</span><h2>Typing Progress</h2></div><span class="live-label">LATEST 10 DAYS</span></div>
@@ -107,7 +100,7 @@
   </main>
 </div>
 <nav class="mobile-nav" aria-label="Mobile navigation">
-  <a class="mobile-nav-item active" href="#overview"><span>⌂</span>Home</a><a class="mobile-nav-item" href="#practice"><span>⌨</span>Practice</a><a class="mobile-nav-item" href="#challenges"><span>⚡</span>Tasks</a><a class="mobile-nav-item" href="#goals"><span>🎯</span>Goals</a><a class="mobile-nav-item" href="rewards.html"><span>✧</span>Rewards</a>
+  <a class="mobile-nav-item active" href="#overview"><span>⌂</span>Home</a><a class="mobile-nav-item" href="research.html"><span>▤</span>Research</a><a class="mobile-nav-item" href="#goals"><span>🎯</span>Goals</a><a class="mobile-nav-item" href="rewards.html"><span>✧</span>Rewards</a>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
 <script>
@@ -148,7 +141,7 @@
   $('goalForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('goalForm').querySelector('button'),target=Number($('goalTarget').value);if(!Number.isFinite(target)||target<=0){$('goalStatus').textContent='Enter a valid target.';return;}btn.disabled=true;$('goalStatus').textContent='Saving...';const {error}=await db.rpc('create_typing_goal',{p_goal_type:$('goalType').value,p_period:$('goalPeriod').value,p_target:target});btn.disabled=false;if(error){$('goalStatus').textContent=error.message;return;}$('goalStatus').textContent='Goal saved.';await loadGoals();});
   $('logoutBtn').addEventListener('click',async()=>{$('logoutBtn').disabled=true;const {error}=await db.auth.signOut({scope:'local'});if(error){$('logoutBtn').disabled=false;setStatus('Sign out failed. Try again.','error');return;}location.replace('login.html');});
   document.querySelectorAll('.side-nav .nav-item,.mobile-nav-item').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.nav-item,.mobile-nav-item').forEach(x=>x.classList.remove('active'));a.classList.add('active');}));
-  (async()=>{try{if(!(await sessionCheck()))return;await loadTasks();await refresh();}catch(e){console.error(e);setStatus(e.message||'Dashboard could not load. Refresh and try again.','error');}})();
+  (async()=>{try{if(!(await sessionCheck()))return;await refresh();}catch(e){console.error(e);setStatus(e.message||'Dashboard could not load. Refresh and try again.','error');}})();
 })();
 </script>
 <script src="admin-access.js"></script>
