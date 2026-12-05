@@ -531,41 +531,65 @@ async function loadWithdrawals() {
 function renderWithdrawals() {
   if (!withdrawalsData.length) {
     $("withdrawalsTable").innerHTML =
-      `<tr><td colspan="5" class="admin-empty">No withdrawal requests found.</td></tr>`;
+      `<tr><td colspan="6" class="admin-empty">No withdrawal requests found.</td></tr>`;
     return;
   }
 
-  $("withdrawalsTable").innerHTML =
-    withdrawalsData.map((item) => {
+  $("withdrawalsTable").innerHTML = withdrawalsData.map((item) => {
+    const status = String(item.status || "unknown").toLowerCase();
+    const amount = Number(item.points_amount || 0).toLocaleString("en-IN");
+    const rupees = Number(item.rupee_amount || 0).toLocaleString("en-IN");
+    const method = item.method === "bank" ? "Bank transfer" : item.method === "upi" ? "UPI" : "—";
+    const canReview = status === "pending";
 
-      const amount =
-        item.amount ?? item.amount_requested ?? "—";
+    return `
+      <tr>
+        <td><small>${escapeHTML(item.id)}</small></td>
+        <td>
+          <strong>${escapeHTML(item.user?.full_name || "User")}</strong>
+          <br><small>${escapeHTML(item.user?.email || "")}</small>
+        </td>
+        <td><strong>${amount} points</strong><br><small>₹${rupees} · ${escapeHTML(method)}</small></td>
+        <td>
+          <span class="admin-badge ${status === "approved" ? "active" : status === "pending" ? "" : "inactive"}">
+            ${escapeHTML(status)}
+          </span>
+        </td>
+        <td>${formatDate(item.created_at)}</td>
+        <td>
+          ${canReview ? `
+            <div class="admin-row-actions">
+              <button type="button" data-review="approved" data-id="${escapeHTML(item.id)}">Approve</button>
+              <button type="button" data-review="rejected" data-id="${escapeHTML(item.id)}">Reject</button>
+            </div>
+          ` : "Reviewed"}
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
 
-      return `
-        <tr>
-          <td>${escapeHTML(item.id)}</td>
+async function reviewWithdrawal(requestId, nextStatus, button) {
+  const actionLabel = nextStatus === "approved" ? "approve" : "reject";
+  const message = nextStatus === "rejected"
+    ? "Reject this request? The points will be returned to the user's balance."
+    : "Approve this request for review? This does not transfer money.";
+  if (!window.confirm(message)) return;
 
-          <td>
-            <strong>${escapeHTML(item.user?.full_name || "User")}</strong>
-            <br>
-            <small>${escapeHTML(item.user?.email || "")}</small>
-          </td>
-
-          <td>${escapeHTML(amount)}</td>
-
-          <td>
-            <span class="admin-badge ${
-              item.status === "approved" ? "active" :
-              item.status === "pending" ? "" : "inactive"
-            }">
-              ${escapeHTML(item.status || "Unknown")}
-            </span>
-          </td>
-
-          <td>${formatDate(item.created_at)}</td>
-        </tr>
-      `;
-    }).join("");
+  button.disabled = true;
+  try {
+    await adminAPI("update_withdrawal_status", {
+      request_id: requestId,
+      status: nextStatus
+    });
+    showStatus(nextStatus === "rejected"
+      ? "Request rejected and points returned."
+      : "Request approved for review. No payment was made.", "success");
+    await loadWithdrawals();
+  } catch (error) {
+    showStatus(error.message || "Could not update this request.", "error");
+    button.disabled = false;
+  }
 }
 
 /* =========================================
@@ -855,6 +879,12 @@ function setupEvents() {
     if (event.target === $("adminModal")) {
       closeModal();
     }
+  });
+
+  document.addEventListener("click", (event) => {
+    const reviewButton = event.target.closest("[data-review]");
+    if (!reviewButton) return;
+    reviewWithdrawal(reviewButton.dataset.id, reviewButton.dataset.review, reviewButton);
   });
 
   document.addEventListener("click", (event) => {

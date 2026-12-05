@@ -25,7 +25,7 @@ search.addEventListener('input',render);
 (async()=>{
  const {data:sessionData,error:sessionError}=await db.auth.getSession();
  if(sessionError||!sessionData.session){location.replace('login.html');return;}
- const {data,error}=await db.from('typing_passages').select('id,title,category,difficulty,passage_text,created_at').ilike('category','Company Research').eq('is_active',true).order('created_at',{ascending:false});
+ const {data,error}=await db.from('typing_passages').select('id,title,category,difficulty,passage_text,created_at').eq('is_active',true).order('created_at',{ascending:false});
  if(error){console.error(error);status.textContent='Research papers could not be loaded. Please refresh the page.';$('paperCount').textContent='Unavailable';return;}
  papers=data||[];render();
 })();
