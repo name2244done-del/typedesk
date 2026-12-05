@@ -1,0 +1,197 @@
+/* TypeDesk Design Refresh
+   Visual direction informed by the open-source Shadcn Dashboard project:
+   https://github.com/shadcndashboard/shadcndashboard (MIT)
+   Adapted for TypeDesk's existing static HTML/CSS/JS architecture.
+*/
+:root{
+  --td-ink:#102b50;--td-muted:#7186a4;--td-blue:#2878ed;--td-blue-deep:#1559c7;
+  --td-cyan:#24b9ed;--td-line:rgba(185,211,243,.48);--td-glass:rgba(255,255,255,.76);
+  --td-shadow:0 18px 48px rgba(28,83,150,.10);--td-shadow-hover:0 24px 55px rgba(28,83,150,.16);
+  --td-radius:22px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(40,120,237,.28);outline-offset:3px}
+::selection{background:#b9ddff;color:#123b70}
+
+/* Landing page */
+.landing-page{background:radial-gradient(ellipse at 8% 4%,#d5edff 0,transparent 31%),radial-gradient(ellipse at 94% 18%,#dce7ff 0,transparent 30%),linear-gradient(145deg,#f4f9ff,#edf5ff 58%,#f9fbff);color:var(--td-ink)}
+.landing-page .site-header{background:rgba(248,252,255,.78);border-bottom:1px solid rgba(255,255,255,.95);box-shadow:0 8px 28px rgba(31,88,150,.045)}
+.landing-page .navbar{min-height:76px}
+.landing-page .logo{font-size:23px;letter-spacing:-1px}
+.landing-page .logo-icon{border-radius:14px;background:linear-gradient(145deg,#4bcaf4,#1764df);box-shadow:0 9px 22px rgba(32,122,226,.25)}
+.landing-page .nav-links{gap:clamp(14px,2.4vw,32px)}
+.landing-page .nav-links a,.landing-page .login-link{font-size:12px}
+.landing-page .button{border-radius:13px;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+.landing-page .button-primary{background:linear-gradient(115deg,#28b9ec 0%,#2878ed 55%,#1559c7 100%);box-shadow:0 12px 25px rgba(40,120,237,.22)}
+.landing-page .button-primary:hover{filter:saturate(1.08);box-shadow:0 16px 32px rgba(40,120,237,.3)}
+.landing-page .hero{min-height:650px;padding-top:86px;padding-bottom:78px;gap:clamp(28px,5vw,72px)}
+.landing-page .hero h1{font-size:clamp(48px,6vw,78px);letter-spacing:-4.8px;line-height:1.01}
+.landing-page .hero h1 span{background:linear-gradient(100deg,#22b9ed,#2878ed 65%,#5b8df5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.landing-page .eyebrow-pill{box-shadow:0 10px 25px rgba(36,107,183,.07);border-color:rgba(255,255,255,.95)}
+.landing-page .typing-window{border:1px solid rgba(255,255,255,.92);border-radius:27px;background:linear-gradient(145deg,rgba(255,255,255,.93),rgba(225,240,255,.82));box-shadow:0 30px 75px rgba(32,83,148,.17);transform:rotate(1.2deg);overflow:hidden}
+.landing-page .window-top{background:linear-gradient(100deg,#102c51,#1b477c);color:#d8eaff}
+.landing-page .typing-window-body{padding:clamp(20px,3vw,34px)}
+.landing-page .keyboard span{border:1px solid #d7e8fa;border-radius:7px;background:linear-gradient(180deg,#fff,#edf5ff);box-shadow:0 3px 0 #c9dbf0;color:#47709e}
+.landing-page .floating-chip{border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.88);box-shadow:0 12px 30px rgba(29,88,153,.12);backdrop-filter:blur(16px)}
+.landing-page .trust-strip{border-top:1px solid rgba(186,211,240,.4);border-bottom:1px solid rgba(186,211,240,.4);background:rgba(255,255,255,.48)}
+.landing-page .feature-card{position:relative;border:1px solid rgba(255,255,255,.98);border-radius:21px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(240,247,255,.8));box-shadow:0 12px 35px rgba(37,91,153,.07);transition:transform .22s ease,box-shadow .22s ease}
+.landing-page .feature-card:hover{transform:translateY(-6px);box-shadow:var(--td-shadow-hover)}
+.landing-page .feature-icon{border-radius:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.landing-page .practice-section{background:linear-gradient(120deg,#e2f1ff,#f5f9ff 55%,#e9f0ff);border-top:1px solid white;border-bottom:1px solid white}
+.landing-page .landing-research-card{border:1px solid rgba(255,255,255,.95);border-radius:25px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(224,240,255,.86));box-shadow:var(--td-shadow);transition:transform .22s,box-shadow .22s}
+.landing-page .landing-research-card:hover{transform:translateY(-5px);box-shadow:var(--td-shadow-hover)}
+.landing-page .research-feature-banner{border:1px solid rgba(255,255,255,.9);border-radius:28px;background:linear-gradient(120deg,#fff 0%,#e9f4ff 62%,#dceaff 100%);box-shadow:var(--td-shadow)}
+.landing-page .rewards-section{background:linear-gradient(135deg,#eaf5ff,#f8fbff 60%,#e6f0ff)}
+.landing-page .reward-card{border:1px solid rgba(255,255,255,.9);border-radius:20px;background:rgba(255,255,255,.84);box-shadow:var(--td-shadow);backdrop-filter:blur(15px)}
+.landing-page .final-cta{background:linear-gradient(135deg,#12345f,#1c5ca3 65%,#2878ed);color:white}
+.landing-page .final-cta h2,.landing-page .final-cta p{color:white}
+.landing-page .site-footer{background:#102b50;color:#dceaff}
+.landing-page .footer-column a,.landing-page .footer-brand p{color:#a9c1df}
+.landing-page .footer-bottom{border-color:rgba(255,255,255,.13);color:#9db6d6}
+.landing-page .footer-bottom a{color:#c9e2ff}
+
+/* Shared application workspace */
+.app-shell{background:transparent}
+.app-shell .sidebar{background:rgba(249,252,255,.84);border-right:1px solid rgba(255,255,255,.95);box-shadow:8px 0 34px rgba(30,82,143,.035);backdrop-filter:blur(24px)}
+.app-shell .brand{font-size:22px;letter-spacing:-1px;margin-bottom:45px}
+.app-shell .brand-mark{border-radius:14px;background:linear-gradient(145deg,#40c7f3,#1763e5);box-shadow:0 9px 20px rgba(32,122,226,.25)}
+.app-shell .nav-item{min-height:48px;border:1px solid transparent;border-radius:13px;transition:background .2s,border-color .2s,transform .2s}
+.app-shell .nav-item:hover{transform:translateX(2px);background:#f1f7ff;border-color:#e2efff}
+.app-shell .nav-item.active{background:linear-gradient(105deg,#e5f3ff,#f2f7ff);border-color:#d7eaff;color:#1768d2;box-shadow:inset 3px 0 #2878ed}
+.app-shell .help-card{border:1px solid #fff;border-radius:19px;background:linear-gradient(145deg,#e5f4ff,#f6faff);box-shadow:0 10px 24px rgba(36,104,174,.07)}
+.app-shell .main-area{padding-top:30px}
+.app-shell .topbar{padding-bottom:18px;border-bottom:1px solid rgba(187,211,240,.38)}
+.app-shell .topbar-title{font-size:27px;letter-spacing:-1px}
+.app-shell .top-user{border:1px solid rgba(255,255,255,.96);border-radius:17px;background:rgba(255,255,255,.78);box-shadow:0 9px 25px rgba(31,88,153,.08)}
+.app-shell .avatar-circle{border-radius:14px}
+.app-shell .stats-grid{gap:13px}
+.app-shell .stat-card{border:1px solid rgba(255,255,255,.98);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(242,248,255,.78));box-shadow:0 12px 30px rgba(31,88,153,.07)}
+.app-shell .stat-card:hover{transform:translateY(-4px);box-shadow:0 19px 38px rgba(31,88,153,.13)}
+.app-shell .stat-icon{border-radius:15px}
+.app-shell .section-block{margin-top:34px}
+.app-shell .section-heading h2{font-size:20px;letter-spacing:-.6px}
+.app-shell .live-label{border:1px solid #d9f3e9;background:#effbf6}
+.app-shell .research-feature-card{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.98);border-radius:24px;background:linear-gradient(110deg,#fff 0%,#e8f4ff 62%,#dcecff 100%);box-shadow:0 17px 40px rgba(34,94,157,.09);transition:transform .22s,box-shadow .22s}
+.app-shell .research-feature-card:hover{transform:translateY(-4px);box-shadow:var(--td-shadow-hover)}
+.app-shell .research-feature-icon{border-radius:17px;box-shadow:0 9px 22px rgba(40,120,237,.13)}
+.app-shell .research-feature-art{opacity:.88}
+.app-shell .progress-chart-card,.app-shell .side-panel,.app-shell .tip-card{border:1px solid rgba(255,255,255,.98);border-radius:20px;background:rgba(255,255,255,.82);box-shadow:0 12px 32px rgba(31,88,153,.07);backdrop-filter:blur(16px)}
+.app-shell .wallet-panel{border:1px solid rgba(255,255,255,.28);border-radius:23px;background:linear-gradient(145deg,#1762c9,#2878ed 60%,#39b9ec);box-shadow:0 18px 40px rgba(25,96,190,.23)}
+.app-shell .wallet-panel .wallet-progress{background:rgba(255,255,255,.23)}
+.app-shell .wallet-panel .wallet-progress span{background:#fff}
+.app-shell .side-panel{padding:19px}
+.app-shell .goal-form input,.app-shell .goal-form select{border:1px solid #dce9f8;border-radius:11px;background:#fbfdff}
+.app-shell .task-button{border-radius:12px;background:linear-gradient(110deg,#25b8eb,#2878ed);box-shadow:0 8px 18px rgba(40,120,237,.17)}
+.app-shell .tip-card{background:linear-gradient(135deg,#eaf5ff,#fff)}
+.app-shell .mobile-nav{border:1px solid rgba(255,255,255,.95);background:rgba(249,252,255,.92);box-shadow:0 10px 35px rgba(25,75,135,.16);backdrop-filter:blur(20px)}
+.app-shell .mobile-nav-item{border-radius:13px}
+
+/* Research library */
+.research-shell{max-width:1240px;padding:24px clamp(15px,3vw,38px) 48px}
+.research-topbar{padding:5px 0 18px;border-bottom:1px solid rgba(185,211,243,.42)}
+.research-brand{font-size:22px;letter-spacing:-.8px}
+.research-brand span{border-radius:14px;background:linear-gradient(145deg,#40c7f3,#1763e5)}
+.back-dashboard{border:1px solid #fff;border-radius:12px;background:rgba(255,255,255,.82);box-shadow:0 8px 20px rgba(30,86,148,.07)}
+.research-hero{min-height:300px;margin-top:25px;border:1px solid rgba(255,255,255,.98);border-radius:29px;background:linear-gradient(115deg,rgba(255,255,255,.97),rgba(224,240,255,.9) 68%,rgba(215,230,255,.86));box-shadow:var(--td-shadow)}
+.research-hero h1{font-size:clamp(36px,5vw,54px);letter-spacing:-2.3px}
+.research-hero h1 span{background:linear-gradient(100deg,#21b7e9,#2878ed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.research-hero-pills span{border-color:#dcecff;background:rgba(255,255,255,.85)}
+.paper-count{border:1px solid #d9eaff;background:#edf6ff}
+.search-wrap{border:1px solid rgba(255,255,255,.98);border-radius:15px;background:rgba(255,255,255,.83);box-shadow:0 10px 26px rgba(31,88,153,.06)}
+.paper-card{border:1px solid rgba(255,255,255,.98);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(242,248,255,.82));box-shadow:0 12px 30px rgba(31,88,153,.07)}
+.paper-card:hover{transform:translateY(-5px);box-shadow:var(--td-shadow-hover)}
+.paper-card h3{letter-spacing:-.35px}
+.reader-panel{border:1px solid rgba(255,255,255,.98);border-radius:23px;background:rgba(255,255,255,.91);box-shadow:var(--td-shadow)}
+.practice-paper-btn{border-radius:13px;background:linear-gradient(110deg,#25b8eb,#2878ed);box-shadow:0 10px 22px rgba(40,120,237,.2)}
+
+/* Login and password recovery */
+.auth-page{max-width:1500px;gap:clamp(24px,5vw,70px)}
+.auth-hero{border:1px solid rgba(255,255,255,.98);border-radius:30px;background:radial-gradient(circle at 82% 18%,rgba(111,197,255,.42),transparent 34%),linear-gradient(145deg,rgba(255,255,255,.97),rgba(218,237,255,.86));box-shadow:0 24px 65px rgba(31,87,151,.12)}
+.auth-hero::after{color:rgba(45,126,221,.08)}
+.auth-form-wrap{border:1px solid rgba(255,255,255,.98);border-radius:27px;background:rgba(255,255,255,.84);box-shadow:0 22px 58px rgba(31,87,151,.11);backdrop-filter:blur(20px)}
+.auth-form-head h1{letter-spacing:-1px}
+.auth-tabs{padding:5px;border:1px solid #e1edfb;border-radius:14px;background:#f1f7ff}
+.auth-tab{border-radius:10px;transition:background .2s,color .2s,box-shadow .2s}
+.auth-tab.active{background:#fff;box-shadow:0 5px 14px rgba(31,88,153,.09)}
+.form-input{border-radius:12px!important;background:#fbfdff!important}
+.form-input:focus{border-color:#4b9df2!important;box-shadow:0 0 0 4px rgba(40,120,237,.11)!important}
+.auth-submit{border-radius:13px!important;background:linear-gradient(110deg,#25b8eb,#2878ed)!important;box-shadow:0 10px 22px rgba(40,120,237,.2)!important}
+.reset-card{border-radius:26px!important;background:rgba(255,255,255,.9)!important;box-shadow:0 25px 65px rgba(31,87,151,.14)!important}
+
+/* Typing practice */
+.practice-shell{max-width:1120px!important}
+.practice-card{border:1px solid rgba(255,255,255,.98)!important;border-radius:27px!important;background:rgba(255,255,255,.88)!important;box-shadow:0 22px 60px rgba(31,87,151,.12)!important}
+.practice-card h1{letter-spacing:-1px}
+.stat-card{border:1px solid #e4effb!important;border-radius:17px!important;background:linear-gradient(145deg,#fff,#f1f7ff)!important}
+.passage{border:1px solid #dceafb!important;border-radius:17px!important;background:linear-gradient(145deg,#f8fbff,#eef6ff)!important}
+.typing-area textarea{border:1px solid #dce8f7!important;border-radius:15px!important}
+.action-btn{border-radius:12px!important}
+.action-btn.primary{background:linear-gradient(110deg,#25b8eb,#2878ed)!important;box-shadow:0 9px 20px rgba(40,120,237,.2)!important}
+
+/* Rewards */
+.rewards-wrap{max-width:1060px!important}
+.reward-card{border:1px solid rgba(255,255,255,.98)!important;border-radius:22px!important;background:rgba(255,255,255,.86)!important;box-shadow:0 15px 38px rgba(31,88,153,.08)!important}
+.reward-card.balance-card{background:linear-gradient(125deg,#1559bd,#2878ed 62%,#35b9e9)!important;color:white}
+.amount-box{border:1px solid #deecfb;background:#f0f7ff!important;border-radius:13px}
+.primary-btn{border-radius:13px!important;background:linear-gradient(110deg,#25b8eb,#2878ed)!important;box-shadow:0 9px 20px rgba(40,120,237,.18)}
+.history-item{border:1px solid #e3eefb!important;border-radius:15px!important;background:rgba(250,253,255,.9)}
+.modal-box{border:1px solid white;border-radius:22px!important;box-shadow:0 25px 65px rgba(18,48,87,.2)}
+
+/* Admin control center */
+.admin-shell{background:transparent}
+.admin-sidebar{background:rgba(249,252,255,.88);border-right:1px solid rgba(255,255,255,.98);box-shadow:8px 0 30px rgba(30,82,143,.035);backdrop-filter:blur(22px)}
+.admin-brand-mark{border-radius:14px}
+.admin-nav button{border:1px solid transparent;border-radius:13px}
+.admin-nav button:hover{background:#f2f7ff}
+.admin-nav button.active{background:linear-gradient(105deg,#e5f3ff,#f2f7ff);border-color:#d7eaff;box-shadow:inset 3px 0 var(--td-blue)}
+.admin-stat,.admin-panel{border:1px solid rgba(255,255,255,.98);border-radius:20px;background:rgba(255,255,255,.84);box-shadow:0 14px 35px rgba(31,88,153,.08);backdrop-filter:blur(17px)}
+.admin-primary{border-radius:12px;background:linear-gradient(110deg,#25b8eb,#2878ed);box-shadow:0 8px 18px rgba(40,120,237,.18)}
+.admin-search,.admin-field input,.admin-field select,.admin-field textarea{border-radius:11px;background:#fbfdff}
+.admin-table th{background:#f4f8ff}
+.admin-table tbody tr:hover{background:#f6faff}
+.admin-modal-card{border:1px solid white;border-radius:23px;background:rgba(250,253,255,.97);box-shadow:0 28px 75px rgba(18,48,87,.22)}
+
+/* Small screens and reduced motion */
+@media(max-width:900px){
+ .landing-page .hero{min-height:0;padding-top:65px;padding-bottom:55px}
+ .app-shell .topbar{align-items:flex-start}
+ .app-shell .topbar-actions{flex-wrap:wrap;justify-content:flex-end}
+}
+@media(max-width:700px){
+ .landing-page .navbar{min-height:66px}
+ .landing-page .nav-links{display:none}
+ .landing-page .hero{padding-top:48px;gap:28px}
+ .landing-page .hero h1{font-size:clamp(43px,12vw,60px);letter-spacing:-3px}
+ .landing-page .hero-visual{max-width:100%}
+ .landing-page .typing-window{transform:none}
+ .landing-page .feature-grid{gap:12px}
+ .app-shell .main-area{padding:20px 14px 100px}
+ .app-shell .topbar{display:block}
+ .app-shell .topbar-actions{justify-content:space-between;margin-top:16px}
+ .app-shell .content-grid{gap:18px}
+ .app-shell .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell .stat-card{min-height:100px;padding:13px;gap:10px}
+ .app-shell .stat-icon{width:38px;height:38px}
+ .app-shell .stat-value{font-size:20px}
+ .app-shell .right-panel{display:grid;gap:13px}
+ .research-shell{padding:15px 13px 40px}
+ .research-hero{margin-top:16px}
+ .admin-main{padding:20px 14px 35px}
+ .admin-panel{padding:14px}
+ .auth-page{padding:24px 14px}
+ .auth-form-wrap{padding:26px 20px}
+ .practice-card{padding:18px!important}
+ .rewards-wrap{padding-left:12px;padding-right:12px}
+}
+@media(max-width:430px){
+ .app-shell .stats-grid{grid-template-columns:1fr}
+ .app-shell .topbar-actions .research-cta{width:100%}
+ .app-shell .top-user{width:100%}
+ .landing-page .hero-actions .button{width:100%}
+ .landing-page .footer-main{gap:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
