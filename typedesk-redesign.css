@@ -416,3 +416,19 @@ body:has(.admin-shell){background:radial-gradient(ellipse at 90% 0%,#dceeff 0,tr
  .app-shell .stat-card{padding:10px;gap:7px}
  .app-shell .stat-value{font-size:19px}
 }
+
+
+/* Keep the animated 3D artwork behind dashboard copy, and expose the bottom nav
+   (the nav is a sibling of .app-shell in the page markup). */
+.app-shell .research-feature-card{isolation:isolate}
+.app-shell .research-feature-card>*:not(.td-3d-canvas){position:relative;z-index:1}
+@media(max-width:1050px){
+ .mobile-nav{position:fixed;z-index:40;left:14px;right:14px;bottom:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:9px;border:1px solid #fff;border-radius:19px;background:rgba(249,252,255,.94);box-shadow:0 12px 36px #194b872b;backdrop-filter:blur(22px)}
+ .mobile-nav-item{display:grid;justify-items:center;gap:4px;padding:8px 3px;border-radius:12px;color:#7188a4;font-size:10px;font-weight:750;text-decoration:none}
+ .mobile-nav-item span{font-size:18px}
+ .mobile-nav-item.active{background:#e7f3ff;color:#2878ed}
+}
+@media(max-width:600px){
+ .mobile-nav{left:10px;right:10px;bottom:9px;padding:7px}
+ .mobile-nav-item{font-size:9px}
+}
