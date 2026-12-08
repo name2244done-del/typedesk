@@ -78,6 +78,16 @@ body.login-mode .brand span{color:#668875}body.login-mode .nav button{background
 .feature-strip{box-shadow:0 12px 26px #0002,inset 0 1px 0 #daf1de16}
 .final-cta{border:1px solid #8eb69b66;box-shadow:0 18px 36px #0003,inset 0 1px 0 #daf1de18,inset 0 -8px 20px #020d0928}
 @media(max-width:760px){.landing-hero{padding:38px 18px 30px;border-radius:22px}.hero-paper{opacity:.75}.landing-hero:before{right:-125px;top:-85px}.landing-hero:after{left:-145px;bottom:-170px}}
+
+.app-welcome{padding:34px 4px 20px}.app-welcome h1{font-size:clamp(30px,4vw,44px);margin:8px 0}.app-welcome h1 span{color:var(--sage)}
+.app-nav{display:flex;gap:8px;flex-wrap:wrap;padding:10px;background:#0b2b26cc;border:1px solid var(--line);border-radius:16px;margin:8px 0 24px;position:sticky;top:8px;z-index:2;backdrop-filter:blur(14px)}
+.app-nav-btn{background:transparent;border-color:transparent;color:var(--muted);border-radius:999px;padding:10px 16px}.app-nav-btn.active{background:var(--sage);color:var(--bg);font-weight:800}
+.app-page{min-height:340px}.app-page .section{margin-top:22px}.dashboard-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.action-card{display:flex;gap:15px;align-items:flex-start}.action-card h3{margin:0 0 6px}.action-card p{font-size:13px;line-height:1.6}.action-card button{margin-top:8px}
+.profile-card{display:flex;gap:18px;align-items:center}.profile-card h3{margin:0 0 5px}.profile-avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--s);color:var(--mint);font-size:24px;font-weight:850;border:1px solid var(--line)}
+.paper-meta{font-size:12px;color:var(--sage);margin:8px 0}.result-metrics{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.result-metrics .pill{margin:0}
+.utility-shell{min-height:70vh;display:grid;place-items:center;padding:36px 0}.utility-card{width:min(680px,100%);padding:30px}.utility-card h1{margin:8px 0 18px}.utility-card p,.utility-card li{line-height:1.7}.utility-actions{margin-top:24px;justify-content:flex-start}
+.site-footer a{color:var(--sage);margin:0 5px;text-decoration:none}.site-footer a:hover{text-decoration:underline}
+@media(max-width:650px){.dashboard-actions{grid-template-columns:1fr}.app-nav{position:static}.app-nav-btn{padding:9px 12px}.utility-card{padding:20px}.action-card{flex-direction:column}}
 </style></head>
 <body><div class="wrap">
 <header class="top"><div class="brand">Easy<span>Typing</span>Jobs</div><div class="nav"><button id="navHome" onclick="showLanding()">Home</button><button id="navLogin" onclick="showLogin()">Sign in</button><button id="logoutBtn" class="hidden" onclick="logout()">Sign out</button></div></header>
@@ -180,15 +190,39 @@ body.login-mode .brand span{color:#668875}body.login-mode .nav button{background
  </div>
 </section>
 <main id="appView" class="hidden">
- <section class="hero"><div class="eyebrow">Type · Learn · Improve</div><h1>Your focus. Your progress.<br><span style="color:var(--sage)">One task at a time.</span></h1><p class="muted">Complete typing exercises, track accuracy and build your skills with reviewed practice tasks.</p></section>
- <div class="grid"><div class="card stat"><small>Available points</small><strong id="points">0</strong></div><div class="card stat"><small>Completed tasks</small><strong id="completed">0</strong></div><div class="card stat"><small>Awaiting review</small><strong id="pending">0</strong></div></div>
- <section id="userPanel"><div class="section"><h2>Available typing tasks</h2><span class="pill">24 starter tasks</span></div><div id="tasks" class="tasks"></div>
- <div class="section"><h2>My submissions</h2></div><div class="card"><div id="mySubmissions" class="muted">Loading…</div></div>
- <div class="section"><h2>Points history</h2></div><div class="card"><div id="ledger" class="muted">Loading…</div></div></section>
- <section id="adminPanel" class="hidden"><div class="section"><h2>Admin control centre</h2><span class="pill">Admin access</span></div><div class="grid"><div class="card stat"><small>Registered profiles</small><strong id="usersCount">—</strong></div><div class="card stat"><small>Published tasks</small><strong id="tasksCount">—</strong></div><div class="card stat"><small>Pending reviews</small><strong id="reviewsCount">—</strong></div></div>
- <div class="section"><h2>Review submissions</h2></div><div class="card" id="reviews">Loading…</div>
- <div class="section"><h2>Publish a practice task</h2></div><div class="card"><label>Task title</label><input id="newTitle" placeholder="Typing Practice 25"><label>Practice passage</label><textarea id="newPassage" placeholder="Enter original practice text…"></textarea><div class="grid"><div><label>Pages</label><input id="newPages" type="number" min="1" max="20" value="1"></div><div><label>Time limit (minutes)</label><input id="newTime" type="number" min="1" max="240" value="20"></div><div><label>Points</label><input id="newPoints" type="number" min="1" max="10000" value="10"></div></div><button class="primary" onclick="publishTask()">Publish task</button><p id="publishMsg" class="muted"></p></div>
+ <section class="app-welcome"><div class="eyebrow">YOUR LEARNING WORKSPACE</div><h1>Welcome, <span id="welcomeName">Learner</span>.</h1><p class="muted">Build typing skills with focused practice, research reading and clear progress reports.</p></section>
+ <nav class="app-nav" aria-label="Workspace pages">
+  <button class="app-nav-btn active" data-page="dashboard" onclick="showAppPage('dashboard')">Dashboard</button>
+  <button class="app-nav-btn" data-page="research" onclick="showAppPage('research')">Research Papers</button>
+  <button class="app-nav-btn" data-page="results" onclick="showAppPage('results')">Results</button>
+  <button class="app-nav-btn" data-page="profile" onclick="showAppPage('profile')">My Profile</button>
+  <button class="app-nav-btn hidden" id="adminNav" data-page="admin" onclick="showAppPage('admin')">Admin Panel</button>
+ </nav>
+ <section id="page-dashboard" class="app-page">
+  <div class="grid"><div class="card stat"><small>Practice points</small><strong id="points">0</strong></div><div class="card stat"><small>Approved tasks</small><strong id="completed">0</strong></div><div class="card stat"><small>Awaiting review</small><strong id="pending">0</strong></div></div>
+  <div class="section"><h2>Your next step</h2></div>
+  <div class="dashboard-actions">
+   <article class="card action-card"><span class="feature-icon">⌕</span><div><h3>Explore Research Papers</h3><p class="muted">Read company research material and practise typing it accurately.</p><button class="primary" onclick="showAppPage('research')">Browse papers →</button></div></article>
+   <article class="card action-card"><span class="feature-icon">▤</span><div><h3>Review your results</h3><p class="muted">Track typing speed, accuracy and submission status.</p><button onclick="showAppPage('results')">View results →</button></div></article>
+  </div>
+  <div class="section"><h2>Recent activity</h2></div><div class="card"><div id="recentActivity" class="muted">Loading…</div></div>
  </section>
+ <section id="page-research" class="app-page hidden"><div class="section"><div><div class="eyebrow">READ · TYPE · LEARN</div><h2>Company Research Papers</h2><p class="muted">Choose a published paper to practise careful, accurate typing.</p></div></div><div id="researchPapers" class="tasks"><div class="card muted">Loading research papers…</div></div></section>
+ <section id="page-results" class="app-page hidden"><div class="section"><div><div class="eyebrow">YOUR IMPROVEMENT</div><h2>Results & Submissions</h2><p class="muted">Review speed, accuracy and admin feedback.</p></div></div><div class="card"><div id="resultsList" class="muted">Loading results…</div></div></section>
+ <section id="page-profile" class="app-page hidden"><div class="section"><div><div class="eyebrow">ACCOUNT</div><h2>My Profile</h2><p class="muted">Your account information.</p></div></div><div class="card profile-card"><div class="profile-avatar" id="profileAvatar">L</div><div><h3 id="profileName">Learner</h3><p class="muted" id="profileCode">Customer ID</p><span class="pill" id="profileRole">Learner account</span></div></div><div class="notice">For account access or password assistance, contact your administrator. Never share your password.</div></section>
+ <section id="page-admin" class="app-page hidden">
+  <div class="section"><h2>Admin Control Centre</h2><span class="pill">Admin access</span></div>
+  <div class="grid"><div class="card stat"><small>Registered profiles</small><strong id="usersCount">—</strong></div><div class="card stat"><small>Published tasks</small><strong id="tasksCount">—</strong></div><div class="card stat"><small>Pending reviews</small><strong id="reviewsCount">—</strong></div></div>
+  <div class="section"><h2>Review submissions</h2></div><div class="card" id="reviews">Loading…</div>
+  <div class="section"><h2>Publish a research paper</h2></div><div class="card">
+   <label for="newCompany">Company / research topic</label><input id="newCompany" placeholder="e.g. Renewable energy industry">
+   <label for="newTitle">Paper title</label><input id="newTitle" placeholder="Research paper title">
+   <label for="newPassage">Research paper text</label><textarea id="newPassage" placeholder="Add the original research text learners will type…"></textarea>
+   <div class="grid"><div><label for="newPages">Pages</label><input id="newPages" type="number" min="1" max="20" value="1"></div><div><label for="newTime">Time limit (minutes)</label><input id="newTime" type="number" min="1" max="240" value="20"></div><div><label for="newPoints">Practice points</label><input id="newPoints" type="number" min="1" max="100" value="10"></div></div>
+   <button class="primary" onclick="publishTask()">Publish research paper</button><p id="publishMsg" class="muted"></p>
+  </div>
+ </section>
+ <footer class="site-footer">EasyTypingJobs · Learning and typing practice · <a href="#" onclick="showUtilityPage('help');return false">Help</a> · <a href="#" onclick="showUtilityPage('privacy');return false">Privacy</a> · <a href="#" onclick="showUtilityPage('terms');return false">Terms</a></footer>
 </main>
 
 </div>
