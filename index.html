@@ -7,10 +7,52 @@
 :root{--bg:#051F20;--p:#0B2B26;--p2:#163832;--s:#235347;--sage:#8EB69B;--mint:#DAF1DE;--line:#8EB69B55;--muted:#b2cbbb;--white:#f5fff7}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#235347 0,transparent 42%),var(--bg);color:var(--white);font:15px Inter,system-ui,Arial}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:var(--s);color:var(--mint)}button:hover{filter:brightness(1.15)}button.primary{background:var(--sage);color:var(--bg);font-weight:800}.wrap{max-width:1160px;margin:auto;padding:18px}.top,.card{background:#0b2b26d9;border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(16px)}.top{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:8px;z-index:3}.brand{font-weight:900;font-size:20px}.brand span{color:var(--sage)}.nav{display:flex;gap:8px;flex-wrap:wrap}.card{padding:18px;box-shadow:0 12px 38px #0002}.hero{padding:38px 5px 24px}.eyebrow{color:var(--sage);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:10px 0}.muted,small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat strong{display:block;font-size:28px;margin-top:8px}.section{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 13px}.section h2{font-size:21px;margin:0}.tasks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:11px;color:var(--mint);margin:2px}.task h3{margin:12px 0 7px}.task p{color:var(--muted);font-size:13px;line-height:1.5}.hidden{display:none!important}label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}input,textarea{width:100%;background:#051f20;color:var(--white);border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:8px}textarea{min-height:150px;resize:vertical;line-height:1.6}.auth{max-width:440px;margin:55px auto}.notice{padding:13px;border:1px solid var(--line);border-radius:14px;background:#16383299;color:var(--mint);line-height:1.5;margin:14px 0}.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.review{border-top:1px solid var(--line);padding:14px 0}.passage{padding:14px;border-radius:12px;background:#051f20;border:1px solid var(--line);line-height:1.7;white-space:pre-wrap}.badge{color:var(--sage);font-weight:800}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;padding:32px 0}
 @media(max-width:800px){.tasks{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.wrap{padding:10px}.tasks,.grid{grid-template-columns:1fr}.top{position:static}.hero{padding-top:25px}}
+
+.landing-hero{display:grid;grid-template-columns:1.08fr .92fr;gap:34px;align-items:center;padding:70px 4px 48px;min-height:490px}.hero-copy h1{font-size:clamp(42px,6vw,68px);letter-spacing:-2px;line-height:1.03;margin:16px 0}.hero-copy h1 span,.visual-title span{color:var(--sage)}.lead{font-size:17px;line-height:1.75;max-width:590px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 18px}.hero-actions button{padding:14px 21px}.secondary{background:transparent}.trust-line{font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}.trust-line span{color:var(--sage);font-weight:900}.hero-visual{padding:25px;background:linear-gradient(145deg,#163832,#0b2b26 65%,#051f20);box-shadow:0 24px 70px #0005;transform:rotate(1deg)}.visual-top{display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.dot{width:8px;height:8px;border-radius:50%;background:var(--sage);opacity:.7}.visual-top small{margin-left:auto;font-size:9px;letter-spacing:1.5px}.visual-kicker{font-size:10px;letter-spacing:2px;color:var(--sage);font-weight:800;margin-top:32px}.visual-title{font-size:34px;font-weight:850;line-height:1.12;margin:12px 0 24px}.typing-demo{padding:16px;border-radius:12px;background:#051f20;border:1px solid var(--line);font-size:13px;line-height:1.8;color:var(--mint)}.typing-demo i{display:inline-block;height:17px;border-left:2px solid var(--sage);vertical-align:middle;margin-left:2px}.visual-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}.visual-stats div{display:grid;gap:4px}.visual-stats b{font-size:19px;color:var(--sage)}.visual-stats small{font-size:10px}.feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}.feature-strip div{background:#0b2b26;padding:19px}.feature-strip b,.feature-strip span{display:block}.feature-strip b{color:var(--mint);margin-bottom:5px}.feature-strip span{font-size:12px;color:var(--muted)}.landing-section{padding:68px 0 12px}.section-heading{text-align:center;max-width:650px;margin:0 auto 25px}.section-heading h2,.final-cta h2{font-size:clamp(26px,4vw,36px);margin:9px 0}.section-heading p{line-height:1.6}.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step-card{padding:23px}.step-no{font-size:12px;color:var(--sage);font-weight:900;letter-spacing:1.5px}.step-card h3,.feature-item h3{margin:14px 0 7px}.step-card p,.feature-item p{font-size:13px;line-height:1.65;margin:0}.features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.feature-item{display:flex;gap:15px;padding:20px;border:1px solid var(--line);border-radius:16px;background:#0b2b2680}.feature-icon{flex:none;width:42px;height:42px;border-radius:12px;background:#235347;color:var(--mint);display:grid;place-items:center;font-size:22px}.feature-item h3{margin-top:1px}.final-cta{margin:65px 0 30px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(110deg,#163832,#0b2b26)}.final-cta p{margin-bottom:0}.final-cta button{white-space:nowrap}.site-footer{padding:25px 0 32px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center}.top .nav button{padding:9px 14px}
+@media(max-width:760px){.landing-hero{grid-template-columns:1fr;padding:42px 4px 30px;gap:22px}.hero-copy h1{letter-spacing:-1px}.hero-visual{transform:none}.steps-grid{grid-template-columns:1fr}.feature-strip{grid-template-columns:1fr}.final-cta{align-items:flex-start;flex-direction:column}.features-grid{grid-template-columns:1fr}}
 </style></head>
 <body><div class="wrap">
-<header class="top"><div class="brand">Easy<span>Typing</span>Jobs</div><div class="nav"><span class="pill">Evergreen & Sage</span><button id="logoutBtn" class="hidden" onclick="logout()">Sign out</button></div></header>
-<section id="loginView" class="auth card">
+<header class="top"><div class="brand">Easy<span>Typing</span>Jobs</div><div class="nav"><button id="navHome" onclick="showLanding()">Home</button><button id="navLogin" onclick="showLogin()">Sign in</button><button id="logoutBtn" class="hidden" onclick="logout()">Sign out</button></div></header>
+
+<section id="landingView">
+ <section class="landing-hero">
+  <div class="hero-copy">
+   <div class="eyebrow">A smarter way to build typing skills</div>
+   <h1>Turn every keystroke into <span>progress.</span></h1>
+   <p class="muted lead">Practice with focused typing tasks, improve your speed and accuracy, and follow your progress in one simple workspace.</p>
+   <div class="hero-actions"><button class="primary" onclick="showLogin()">Get started <span aria-hidden="true">→</span></button><button class="secondary" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">How it works</button></div>
+   <div class="trust-line"><span>✓</span> Practice at your own pace <span>✓</span> Track your improvement</div>
+  </div>
+  <div class="hero-visual card">
+   <div class="visual-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><small>YOUR PRACTICE SPACE</small></div>
+   <div class="visual-kicker">TODAY'S FOCUS</div><div class="visual-title">Accuracy first.<br><span>Speed follows.</span></div>
+   <div class="typing-demo"><span>The quick brown fox jumps over the lazy dog.</span><i></i></div>
+   <div class="visual-stats"><div><b>01</b><small>Choose a task</small></div><div><b>02</b><small>Start typing</small></div><div><b>03</b><small>See progress</small></div></div>
+  </div>
+ </section>
+ <section class="feature-strip">
+  <div><b>Focused tasks</b><span>Practice with clear instructions</span></div><div><b>Live timer</b><span>Build a steady typing rhythm</span></div><div><b>Progress tracking</b><span>Review your completed work</span></div>
+ </section>
+ <section id="how-it-works" class="landing-section">
+  <div class="section-heading"><div class="eyebrow">Simple from the start</div><h2>How EasyTypingJobs works</h2><p class="muted">A straightforward practice flow that keeps you focused on learning.</p></div>
+  <div class="steps-grid">
+   <article class="card step-card"><span class="step-no">01</span><h3>Sign in</h3><p class="muted">Use the Customer ID and password provided by your administrator.</p></article>
+   <article class="card step-card"><span class="step-no">02</span><h3>Pick a task</h3><p class="muted">Choose an available typing exercise and read its passage carefully.</p></article>
+   <article class="card step-card"><span class="step-no">03</span><h3>Practice & submit</h3><p class="muted">Type the passage, submit your work, and check your review status.</p></article>
+  </div>
+ </section>
+ <section class="landing-section feature-section">
+  <div class="section-heading"><div class="eyebrow">Built for steady improvement</div><h2>Everything you need to practise</h2></div>
+  <div class="features-grid">
+   <article class="feature-item"><span class="feature-icon">⌨</span><div><h3>Typing exercises</h3><p class="muted">Work through structured passages at your own pace.</p></div></article>
+   <article class="feature-item"><span class="feature-icon">◷</span><div><h3>Time awareness</h3><p class="muted">Use task timers to understand your practice pace.</p></div></article>
+   <article class="feature-item"><span class="feature-icon">◎</span><div><h3>Accuracy feedback</h3><p class="muted">See how closely your typed work matches the passage.</p></div></article>
+   <article class="feature-item"><span class="feature-icon">↗</span><div><h3>Personal dashboard</h3><p class="muted">Keep your submissions and practice progress together.</p></div></article>
+  </div>
+ </section>
+ <section class="final-cta card"><div><div class="eyebrow">Ready when you are</div><h2>Make your next practice session count.</h2><p class="muted">Sign in to open your EasyTypingJobs workspace.</p></div><button class="primary" onclick="showLogin()">Open my workspace →</button></section>
+</section>
+\n<section id="loginView" class="auth card hidden">
  <div class="eyebrow">Welcome back</div><h1>Sign in to practice</h1><p class="muted">Use the Customer ID and password provided by your administrator.</p>
  <label>Customer ID</label><input id="customerId" autocomplete="username" placeholder="e.g. ETJ-1001">
  <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password">
@@ -37,7 +79,7 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null,currentProfile=null,activeTask=null,timerStart=0,timerTick=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function login(){
+function showLanding(){ $("landingView").classList.remove("hidden"); $("loginView").classList.add("hidden"); $("appView").classList.add("hidden"); $("navHome").classList.add("hidden"); $("navLogin").classList.remove("hidden"); }\nfunction showLogin(){ $("landingView").classList.add("hidden"); $("loginView").classList.remove("hidden"); $("appView").classList.add("hidden"); $("navHome").classList.remove("hidden"); $("navLogin").classList.add("hidden"); }\n$("year").textContent=new Date().getFullYear();\nasync function login(){
  const code=$('customerId').value.trim().toLowerCase(),pass=$('password').value;
  if(!/^[a-z0-9-]{4,32}$/.test(code)||!pass){$('loginMsg').textContent='Enter a valid Customer ID and password.';return}
  $('loginMsg').textContent='Signing in…';
@@ -50,11 +92,11 @@ async function startApp(user){
  const {data:profile,error}=await db.from('profiles').select('*').eq('user_id',user.id).single();
  if(error||!profile){await db.auth.signOut();$('loginMsg').textContent='Your profile is not active yet. Contact the administrator.';return}
  currentProfile=profile;
- $('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');
+ $('landingView').classList.add('hidden');$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('navHome').classList.add('hidden');$('navLogin').classList.add('hidden');
  $('adminPanel').classList.toggle('hidden',profile.role!=='admin');$('userPanel').classList.toggle('hidden',profile.role==='admin');
  if(profile.role==='admin')await loadAdmin();else await loadUser();
 }
-async function logout(){await db.auth.signOut();currentUser=null;currentProfile=null;$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');$('logoutBtn').classList.add('hidden')}
+async function logout(){await db.auth.signOut();currentUser=null;currentProfile=null;$('appView').classList.add('hidden');$('loginView').classList.add('hidden');$('landingView').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('navHome').classList.add('hidden');$('navLogin').classList.remove('hidden')}
 async function loadUser(){
  const [tasks,subs,ledger]=await Promise.all([
   db.from('tasks').select('*').eq('is_published',true).order('id'),
