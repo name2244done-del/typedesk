@@ -59,12 +59,31 @@ body.login-mode .brand span{color:#668875}body.login-mode .nav button{background
  .login-brand{font-size:16px}.login-bottom{color:#718077}
 }
 @media(max-width:390px){.login-form-panel{margin-left:12px;margin-right:12px;padding-left:18px;padding-right:18px}}
+
+/* Landing page botanical paper-cut treatment */
+.landing-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding-left:30px;padding-right:30px;background:linear-gradient(120deg,#051f20 0%,#0b2b26 58%,#0d211b 100%);box-shadow:inset 0 1px 0 #8eb69b18,0 18px 42px #0002}
+.landing-hero:before,.landing-hero:after{content:"";position:absolute;z-index:-1;pointer-events:none;width:280px;height:280px;opacity:.15;filter:blur(4px);background-repeat:no-repeat;background-size:contain}
+.landing-hero:before{right:-45px;top:-65px;transform:rotate(-18deg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 280'%3E%3Cg fill='%230d211b'%3E%3Cpath d='M245 5Q160 110 75 270Q150 145 245 5Z'/%3E%3Cpath d='M205 45Q135 25 95 0Q145 58 205 45ZM190 72Q115 65 70 42Q125 95 190 72ZM170 105Q95 110 48 90Q110 140 170 105ZM150 140Q80 155 25 145Q90 180 150 140ZM130 175Q65 200 5 205Q80 220 130 175Z'/%3E%3C/g%3E%3C/svg%3E")}
+.landing-hero:after{left:-100px;bottom:-155px;transform:rotate(22deg) scale(.9);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 280'%3E%3Cg fill='%230d211b'%3E%3Cpath d='M25 275Q115 155 235 5Q145 145 25 275Z'/%3E%3Cpath d='M65 225Q15 180 0 125Q50 165 65 225ZM90 195Q30 155 18 95Q75 145 90 195ZM120 160Q70 105 75 50Q125 110 120 160ZM150 125Q115 65 140 10Q170 75 150 125Z'/%3E%3C/g%3E%3C/svg%3E")}
+.hero-paper{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.98}
+.hero-copy,.hero-visual{position:relative;z-index:1}
+.hero-visual{box-shadow:0 24px 55px #0006,inset 0 1px 0 #daf1de18,inset 0 -10px 24px #0003;border-color:#8eb69b66}
+.hero-actions .primary,.final-cta .primary,#navLogin{border-radius:50px;padding-left:22px;padding-right:22px;box-shadow:0 7px 18px #0003,inset 0 1px 0 #ffffff35,inset 0 -2px 0 #051f2030}
+.hero-actions .primary:hover,.final-cta .primary:hover,#navLogin:hover{transform:translateY(-1px);box-shadow:0 10px 22px #0004,inset 0 1px 0 #ffffff45}
+.feature-item{position:relative;overflow:hidden;background:linear-gradient(145deg,#12372fdd,#0b2b26e8);border-color:#8eb69b66;box-shadow:0 12px 26px #0002,inset 0 1px 0 #daf1de1c,inset 0 -7px 18px #020d0928;transition:transform .2s ease,box-shadow .2s ease}
+.feature-item:after{content:"";position:absolute;inset:1px;border-radius:15px;pointer-events:none;background:linear-gradient(135deg,#ffffff08,transparent 45%,#00000012)}
+.feature-item:hover{transform:translateY(-3px);box-shadow:0 17px 32px #0003,inset 0 1px 0 #daf1de25,inset 0 -7px 18px #020d0933}
+.feature-icon{box-shadow:0 5px 12px #0003,inset 0 1px 0 #ffffff20}
+.step-card{box-shadow:0 12px 28px #0002,inset 0 1px 0 #daf1de16,inset 0 -6px 16px #020d0920}
+.feature-strip{box-shadow:0 12px 26px #0002,inset 0 1px 0 #daf1de16}
+.final-cta{border:1px solid #8eb69b66;box-shadow:0 18px 36px #0003,inset 0 1px 0 #daf1de18,inset 0 -8px 20px #020d0928}
+@media(max-width:760px){.landing-hero{padding:38px 18px 30px;border-radius:22px}.hero-paper{opacity:.75}.landing-hero:before{right:-125px;top:-85px}.landing-hero:after{left:-145px;bottom:-170px}}
 </style></head>
 <body><div class="wrap">
 <header class="top"><div class="brand">Easy<span>Typing</span>Jobs</div><div class="nav"><button id="navHome" onclick="showLanding()">Home</button><button id="navLogin" onclick="showLogin()">Sign in</button><button id="logoutBtn" class="hidden" onclick="logout()">Sign out</button></div></header>
 
 <section id="landingView">
- <section class="landing-hero">
+ <section class="landing-hero"><svg class="hero-paper" viewBox="0 0 1160 520" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><filter id="heroPaperShadow" x="-25%" y="-25%" width="160%" height="160%"><feDropShadow dx="-5" dy="7" stdDeviation="8" flood-color="#020d09" flood-opacity=".42"/></filter><linearGradient id="heroWaveA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#23473C"/><stop offset="1" stop-color="#16332A"/></linearGradient><linearGradient id="heroWaveB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#16332A"/><stop offset="1" stop-color="#0D211B"/></linearGradient></defs><path d="M920 -20 C830 75 965 145 885 235 C820 310 940 390 855 540 L1180 540 L1180 -20Z" fill="#23473C" filter="url(#heroPaperShadow)" opacity=".92"/><path d="M1010 -20 C925 85 1055 155 980 245 C910 335 1040 410 955 540 L1180 540 L1180 -20Z" fill="url(#heroWaveA)" filter="url(#heroPaperShadow)"/><path d="M1090 -20 C1015 85 1130 165 1060 260 C990 350 1120 420 1040 540 L1180 540 L1180 -20Z" fill="url(#heroWaveB)" filter="url(#heroPaperShadow)"/><path d="M-20 445 C150 390 285 495 445 450 C590 410 700 470 835 430 L850 550 L-20 550Z" fill="#16332A" filter="url(#heroPaperShadow)" opacity=".9"/><path d="M-20 478 C155 425 285 520 460 478 C615 440 720 500 875 460 L875 550 L-20 550Z" fill="#0D211B" filter="url(#heroPaperShadow)"/></svg>
   <div class="hero-copy">
    <div class="eyebrow">A smarter way to build typing skills</div>
    <h1>Turn every keystroke into <span>progress.</span></h1>
