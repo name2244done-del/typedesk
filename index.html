@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#051F20"><title>EasyTypingJobs — Typing Practice</title>
+<style>
+:root{--bg:#051F20;--p:#0B2B26;--p2:#163832;--s:#235347;--sage:#8EB69B;--mint:#DAF1DE;--line:#8EB69B55;--muted:#b2cbbb;--white:#f5fff7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#235347 0,transparent 42%),var(--bg);color:var(--white);font:15px Inter,system-ui,Arial}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:var(--s);color:var(--mint)}button:hover{filter:brightness(1.15)}button.primary{background:var(--sage);color:var(--bg);font-weight:800}.wrap{max-width:1160px;margin:auto;padding:18px}.top,.card{background:#0b2b26d9;border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(16px)}.top{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:8px;z-index:3}.brand{font-weight:900;font-size:20px}.brand span{color:var(--sage)}.nav{display:flex;gap:8px;flex-wrap:wrap}.card{padding:18px;box-shadow:0 12px 38px #0002}.hero{padding:38px 5px 24px}.eyebrow{color:var(--sage);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:10px 0}.muted,small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat strong{display:block;font-size:28px;margin-top:8px}.section{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 13px}.section h2{font-size:21px;margin:0}.tasks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:11px;color:var(--mint);margin:2px}.task h3{margin:12px 0 7px}.task p{color:var(--muted);font-size:13px;line-height:1.5}.hidden{display:none!important}label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}input,textarea{width:100%;background:#051f20;color:var(--white);border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:8px}textarea{min-height:150px;resize:vertical;line-height:1.6}.auth{max-width:440px;margin:55px auto}.notice{padding:13px;border:1px solid var(--line);border-radius:14px;background:#16383299;color:var(--mint);line-height:1.5;margin:14px 0}.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.review{border-top:1px solid var(--line);padding:14px 0}.passage{padding:14px;border-radius:12px;background:#051f20;border:1px solid var(--line);line-height:1.7;white-space:pre-wrap}.badge{color:var(--sage);font-weight:800}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;padding:32px 0}
+@media(max-width:800px){.tasks{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.wrap{padding:10px}.tasks,.grid{grid-template-columns:1fr}.top{position:static}.hero{padding-top:25px}}
+
+.landing-hero{display:grid;grid-template-columns:1.08fr .92fr;gap:34px;align-items:center;padding:70px 4px 48px;min-height:490px}.hero-copy h1{font-size:clamp(42px,6vw,68px);letter-spacing:-2px;line-height:1.03;margin:16px 0}.hero-copy h1 span,.visual-title span{color:var(--sage)}.lead{font-size:17px;line-height:1.75;max-width:590px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 18px}.hero-actions button{padding:14px 21px}.secondary{background:transparent}.trust-line{font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}.trust-line span{color:var(--sage);font-weight:900}.hero-visual{padding:25px;background:linear-gradient(145deg,#163832,#0b2b26 65%,#051f20);box-shadow:0 24px 70px #0005;transform:rotate(1deg)}.visual-top{display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.dot{width:8px;height:8px;border-radius:50%;background:var(--sage);opacity:.7}.visual-top small{margin-left:auto;font-size:9px;letter-spacing:1.5px}.visual-kicker{font-size:10px;letter-spacing:2px;color:var(--sage);font-weight:800;margin-top:32px}.visual-title{font-size:34px;font-weight:850;line-height:1.12;margin:12px 0 24px}.typing-demo{padding:16px;border-radius:12px;background:#051f20;border:1px solid var(--line);font-size:13px;line-height:1.8;color:var(--mint)}.typing-demo i{display:inline-block;height:17px;border-left:2px solid var(--sage);vertical-align:middle;margin-left:2px}.visual-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}.visual-stats div{display:grid;gap:4px}.visual-stats b{font-size:19px;color:var(--sage)}.visual-stats small{font-size:10px}.feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}.feature-strip div{background:#0b2b26;padding:19px}.feature-strip b,.feature-strip span{display:block}.feature-strip b{color:var(--mint);margin-bottom:5px}.feature-strip span{font-size:12px;color:var(--muted)}.landing-section{padding:68px 0 12px}.section-heading{text-align:center;max-width:650px;margin:0 auto 25px}.section-heading h2,.final-cta h2{font-size:clamp(26px,4vw,36px);margin:9px 0}.section-heading p{line-height:1.6}.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step-card{padding:23px}.step-no{font-size:12px;color:var(--sage);font-weight:900;letter-spacing:1.5px}.step-card h3,.feature-item h3{margin:14px 0 7px}.step-card p,.feature-item p{font-size:13px;line-height:1.65;margin:0}.features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.feature-item{display:flex;gap:15px;padding:20px;border:1px solid var(--line);border-radius:16px;background:#0b2b2680}.feature-icon{flex:none;width:42px;height:42px;border-radius:12px;background:#235347;color:var(--mint);display:grid;place-items:center;font-size:22px}.feature-item h3{margin-top:1px}.final-cta{margin:65px 0 30px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(110deg,#163832,#0b2b26)}.final-cta p{margin-bottom:0}.final-cta button{white-space:nowrap}.site-footer{padding:25px 0 32px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center}.top .nav button{padding:9px 14px}
+@media(max-width:760px){.landing-hero{grid-template-columns:1fr;padding:42px 4px 30px;gap:22px}.hero-copy h1{letter-spacing:-1px}.hero-visual{transform:none}.steps-grid{grid-template-columns:1fr}.feature-strip{grid-template-columns:1fr}.final-cta{align-items:flex-start;flex-direction:column}.features-grid{grid-template-columns:1fr}}
+
+/* Botanical paper-cut login */
+body.login-mode{background:#e9eee9;color:#233d32;min-height:100vh;position:relative;overflow-x:hidden}
+body.login-mode:before,body.login-mode:after{content:"";position:fixed;width:390px;height:390px;pointer-events:none;filter:blur(15px);opacity:.38;z-index:-1;background:radial-gradient(ellipse at 20% 30%,#8da995 0 8%,transparent 9%),radial-gradient(ellipse at 42% 22%,#789783 0 7%,transparent 8%),radial-gradient(ellipse at 58% 45%,#b4c7b9 0 10%,transparent 11%);transform:rotate(-28deg)}
+body.login-mode:before{left:-170px;top:-130px}body.login-mode:after{right:-170px;bottom:-170px;transform:rotate(145deg)}
+body.login-mode .wrap{max-width:none;min-height:100vh;padding:18px 26px;display:flex;flex-direction:column}
+body.login-mode .top{max-width:1160px;width:100%;margin:0 auto;background:#ffffffa8;border-color:#ffffffb8;box-shadow:0 8px 28px #1d352a12;color:#233d32}
+body.login-mode .brand span{color:#668875}body.login-mode .nav button{background:#2b463b;color:white;border:0}
+.login-shell{flex:1;display:grid;place-items:center;padding:28px 0 40px}
+.login-card{width:min(900px,100%);height:550px;border-radius:28px;overflow:hidden;background:#f7f8f7;display:grid;grid-template-columns:52% 48%;box-shadow:0 25px 50px rgba(0,0,0,.15);position:relative}
+.login-form-panel{background:#f7f8f7;padding:30px 50px 22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:2}
+.login-brand{font-weight:850;letter-spacing:-.5px;color:#233d32;font-size:17px}.login-brand span{color:#6d8a78}
+.login-form-content{width:100%;max-width:365px;margin:auto}
+.login-mark{width:38px;height:38px;border-radius:13px;background:#e2ebe4;color:#2b463b;display:grid;place-items:center;font-size:11px;font-weight:900;letter-spacing:1px;margin-bottom:13px}
+.login-form-content h1{font-size:28px;color:#233d32;margin:0 0 7px;font-weight:800}
+.login-subtitle{color:#718077;font-size:13px;margin:0 0 23px}
+.field-wrap{margin-bottom:14px}
+.login-form-panel label{display:block;color:#56685e;font-size:11px;font-weight:650;margin:0 0 7px 15px}
+.login-form-panel input{width:100%;height:48px;border:1px solid #b8c4be;border-radius:50px;background:transparent;color:#233d32;padding:0 18px;margin:0;outline:none;font-size:13px}
+.login-form-panel input:focus{border-color:#587565;box-shadow:0 0 0 3px #8eb69b30}
+.login-form-panel input::placeholder{color:#a0aaa4}
+.login-submit{width:100%;height:48px;border:0;border-radius:50px;background:#2b463b;color:white;font-weight:750;margin-top:4px;box-shadow:0 7px 15px #2b463b22}
+.login-submit:hover{background:#365a48}
+.login-message{font-size:12px;min-height:15px;color:#9b5148;text-align:center;margin:8px 0 0}
+.social-divider{display:flex;align-items:center;gap:12px;color:#89958e;font-size:11px;margin:12px 0}
+.social-divider:before,.social-divider:after{content:"";height:1px;background:#d8dfda;flex:1}
+.social-buttons{display:flex;justify-content:center;gap:12px}
+.social-icon{width:42px;height:40px;border:1px solid #e0e5e1;border-radius:11px;background:white;display:grid;place-items:center;box-shadow:0 3px 9px #1e392c0b}
+.google-icon b{font-size:21px;font-weight:800;background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 48%,#fbbc05 48% 72%,#ea4335 72%);color:transparent;background-clip:text}
+.microsoft-icon{grid-template-columns:repeat(2,8px);grid-template-rows:repeat(2,8px);gap:2px}.microsoft-icon i:nth-child(1){background:#f25022}.microsoft-icon i:nth-child(2){background:#7fba00}.microsoft-icon i:nth-child(3){background:#00a4ef}.microsoft-icon i:nth-child(4){background:#ffb900}
+.forgot-link{display:block;text-align:center;color:#426c54;font-size:11px;text-decoration:none;margin-top:13px}.forgot-link:hover{text-decoration:underline}
+.login-bottom{font-size:10px;color:#9aa59e;text-align:center}
+.paper-art{position:relative;overflow:hidden;background:#dce5df;min-height:550px}
+.paper-art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art-caption{position:absolute;bottom:30px;left:38px;color:#e8f0ea;display:grid;gap:8px;text-shadow:0 2px 8px #142f2488}
+.art-caption span{font-size:9px;letter-spacing:2px;font-weight:800;color:#c5d5ca}.art-caption b{font-size:22px;font-weight:700}
+@media(max-width:768px){
+ body.login-mode .wrap{padding:10px;justify-content:center}
+ body.login-mode .top{position:relative;top:auto;margin-bottom:12px}
+ .login-shell{padding:8px 0 18px}
+ .login-card{width:min(420px,100%);height:auto;min-height:650px;display:block;background:transparent;border-radius:30px;overflow:hidden;position:relative}
+ .paper-art{position:absolute;inset:0;min-height:100%;height:100%;border-radius:30px}
+ .paper-art svg{width:100%;height:100%;object-fit:cover}
+ .art-caption{bottom:24px;left:25px}
+ .login-form-panel{position:relative;margin:50px 18px 95px;padding:26px 22px 20px;border-radius:20px;background:rgba(255,255,255,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 16px 38px #10251b2b;min-height:500px}
+ .login-form-content{margin:32px auto}
+ .login-brand{font-size:16px}.login-bottom{color:#718077}
+}
+@media(max-width:390px){.login-form-panel{margin-left:12px;margin-right:12px;padding-left:18px;padding-right:18px}}
+
+/* Landing page botanical paper-cut treatment */
+.landing-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding-left:30px;padding-right:30px;background:linear-gradient(120deg,#051f20 0%,#0b2b26 58%,#0d211b 100%);box-shadow:inset 0 1px 0 #8eb69b18,0 18px 42px #0002}
+.landing-hero:before,.landing-hero:after{content:"";position:absolute;z-index:-1;pointer-events:none;width:280px;height:280px;opacity:.15;filter:blur(4px);background-repeat:no-repeat;background-size:contain}
+.landing-hero:before{right:-45px;top:-65px;transform:rotate(-18deg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 280'%3E%3Cg fill='%230d211b'%3E%3Cpath d='M245 5Q160 110 75 270Q150 145 245 5Z'/%3E%3Cpath d='M205 45Q135 25 95 0Q145 58 205 45ZM190 72Q115 65 70 42Q125 95 190 72ZM170 105Q95 110 48 90Q110 140 170 105ZM150 140Q80 155 25 145Q90 180 150 140ZM130 175Q65 200 5 205Q80 220 130 175Z'/%3E%3C/g%3E%3C/svg%3E")}
+.landing-hero:after{left:-100px;bottom:-155px;transform:rotate(22deg) scale(.9);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 280'%3E%3Cg fill='%230d211b'%3E%3Cpath d='M25 275Q115 155 235 5Q145 145 25 275Z'/%3E%3Cpath d='M65 225Q15 180 0 125Q50 165 65 225ZM90 195Q30 155 18 95Q75 145 90 195ZM120 160Q70 105 75 50Q125 110 120 160ZM150 125Q115 65 140 10Q170 75 150 125Z'/%3E%3C/g%3E%3C/svg%3E")}
+.hero-paper{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.98}
+.hero-copy,.hero-visual{position:relative;z-index:1}
+.hero-visual{box-shadow:0 24px 55px #0006,inset 0 1px 0 #daf1de18,inset 0 -10px 24px #0003;border-color:#8eb69b66}
+.hero-actions .primary,.final-cta .primary,#navLogin{border-radius:50px;padding-left:22px;padding-right:22px;box-shadow:0 7px 18px #0003,inset 0 1px 0 #ffffff35,inset 0 -2px 0 #051f2030}
+.hero-actions .primary:hover,.final-cta .primary:hover,#navLogin:hover{transform:translateY(-1px);box-shadow:0 10px 22px #0004,inset 0 1px 0 #ffffff45}
+.feature-item{position:relative;overflow:hidden;background:linear-gradient(145deg,#12372fdd,#0b2b26e8);border-color:#8eb69b66;box-shadow:0 12px 26px #0002,inset 0 1px 0 #daf1de1c,inset 0 -7px 18px #020d0928;transition:transform .2s ease,box-shadow .2s ease}
+.feature-item:after{content:"";position:absolute;inset:1px;border-radius:15px;pointer-events:none;background:linear-gradient(135deg,#ffffff08,transparent 45%,#00000012)}
+.feature-item:hover{transform:translateY(-3px);box-shadow:0 17px 32px #0003,inset 0 1px 0 #daf1de25,inset 0 -7px 18px #020d0933}
+.feature-icon{box-shadow:0 5px 12px #0003,inset 0 1px 0 #ffffff20}
+.step-card{box-shadow:0 12px 28px #0002,inset 0 1px 0 #daf1de16,inset 0 -6px 16px #020d0920}
+.feature-strip{box-shadow:0 12px 26px #0002,inset 0 1px 0 #daf1de16}
+.final-cta{border:1px solid #8eb69b66;box-shadow:0 18px 36px #0003,inset 0 1px 0 #daf1de18,inset 0 -8px 20px #020d0928}
+@media(max-width:760px){.landing-hero{padding:38px 18px 30px;border-radius:22px}.hero-paper{opacity:.75}.landing-hero:before{right:-125px;top:-85px}.landing-hero:after{left:-145px;bottom:-170px}}
+
+.app-welcome{padding:34px 4px 20px}.app-welcome h1{font-size:clamp(30px,4vw,44px);margin:8px 0}.app-welcome h1 span{color:var(--sage)}
+.app-nav{display:flex;gap:8px;flex-wrap:wrap;padding:10px;background:#0b2b26cc;border:1px solid var(--line);border-radius:16px;margin:8px 0 24px;position:sticky;top:8px;z-index:2;backdrop-filter:blur(14px)}
+.app-nav-btn{background:transparent;border-color:transparent;color:var(--muted);border-radius:999px;padding:10px 16px}.app-nav-btn.active{background:var(--sage);color:var(--bg);font-weight:800}
+.app-page{min-height:340px}.app-page .section{margin-top:22px}.dashboard-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.action-card{display:flex;gap:15px;align-items:flex-start}.action-card h3{margin:0 0 6px}.action-card p{font-size:13px;line-height:1.6}.action-card button{margin-top:8px}
+.profile-card{display:flex;gap:18px;align-items:center}.profile-card h3{margin:0 0 5px}.profile-avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--s);color:var(--mint);font-size:24px;font-weight:850;border:1px solid var(--line)}
+.paper-meta{font-size:12px;color:var(--sage);margin:8px 0}.result-metrics{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.result-metrics .pill{margin:0}
+.utility-shell{min-height:70vh;display:grid;place-items:center;padding:36px 0}.utility-card{width:min(680px,100%);padding:30px}.utility-card h1{margin:8px 0 18px}.utility-card p,.utility-card li{line-height:1.7}.utility-actions{margin-top:24px;justify-content:flex-start}
+.site-footer a{color:var(--sage);margin:0 5px;text-decoration:none}.site-footer a:hover{text-decoration:underline}
+@media(max-width:650px){.dashboard-actions{grid-template-columns:1fr}.app-nav{position:static}.app-nav-btn{padding:9px 12px}.utility-card{padding:20px}.action-card{flex-direction:column}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand">Easy<span>Typing</span>Jobs</div><div class="nav"><button id="navHome" onclick="showLanding()">Home</button><button id="navLogin" onclick="showLogin()">Sign in</button><button id="logoutBtn" class="hidden" onclick="logout()">Sign out</button></div></header>
+
+<section id="landingView">
+ <section class="landing-hero"><svg class="hero-paper" viewBox="0 0 1160 520" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><filter id="heroPaperShadow" x="-25%" y="-25%" width="160%" height="160%"><feDropShadow dx="-5" dy="7" stdDeviation="8" flood-color="#020d09" flood-opacity=".42"/></filter><linearGradient id="heroWaveA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#23473C"/><stop offset="1" stop-color="#16332A"/></linearGradient><linearGradient id="heroWaveB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#16332A"/><stop offset="1" stop-color="#0D211B"/></linearGradient></defs><path d="M920 -20 C830 75 965 145 885 235 C820 310 940 390 855 540 L1180 540 L1180 -20Z" fill="#23473C" filter="url(#heroPaperShadow)" opacity=".92"/><path d="M1010 -20 C925 85 1055 155 980 245 C910 335 1040 410 955 540 L1180 540 L1180 -20Z" fill="url(#heroWaveA)" filter="url(#heroPaperShadow)"/><path d="M1090 -20 C1015 85 1130 165 1060 260 C990 350 1120 420 1040 540 L1180 540 L1180 -20Z" fill="url(#heroWaveB)" filter="url(#heroPaperShadow)"/><path d="M-20 445 C150 390 285 495 445 450 C590 410 700 470 835 430 L850 550 L-20 550Z" fill="#16332A" filter="url(#heroPaperShadow)" opacity=".9"/><path d="M-20 478 C155 425 285 520 460 478 C615 440 720 500 875 460 L875 550 L-20 550Z" fill="#0D211B" filter="url(#heroPaperShadow)"/></svg>
+  <div class="hero-copy">
+   <div class="eyebrow">A smarter way to build typing skills</div>
+   <h1>Turn every keystroke into <span>progress.</span></h1>
+   <p class="muted lead">Practice with focused typing tasks, improve your speed and accuracy, and follow your progress in one simple workspace.</p>
+   <div class="hero-actions"><button class="primary" onclick="showLogin()">Get started <span aria-hidden="true">→</span></button><button class="secondary" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">How it works</button></div>
+   <div class="trust-line"><span>✓</span> Practice at your own pace <span>✓</span> Track your improvement</div>
+  </div>
+  <div class="hero-visual card">
+   <div class="visual-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><small>YOUR PRACTICE SPACE</small></div>
+   <div class="visual-kicker">TODAY'S FOCUS</div><div class="visual-title">Accuracy first.<br><span>Speed follows.</span></div>
+   <div class="typing-demo"><span>The quick brown fox jumps over the lazy dog.</span><i></i></div>
+   <div class="visual-stats"><div><b>01</b><small>Choose a task</small></div><div><b>02</b><small>Start typing</small></div><div><b>03</b><small>See progress</small></div></div>
+  </div>
+ </section>
+ <section class="feature-strip">
+  <div><b>Focused tasks</b><span>Practice with clear instructions</span></div><div><b>Live timer</b><span>Build a steady typing rhythm</span></div><div><b>Progress tracking</b><span>Review your completed work</span></div>
+ </section>
+ <section id="how-it-works" class="landing-section">
+  <div class="section-heading"><div class="eyebrow">Simple from the start</div><h2>How EasyTypingJobs works</h2><p class="muted">A straightforward practice flow that keeps you focused on learning.</p></div>
+  <div class="steps-grid">
+   <article class="card step-card"><span class="step-no">01</span><h3>Sign in</h3><p class="muted">Use the Customer ID and password provided by your administrator.</p></article>
+   <article class="card step-card"><span class="step-no">02</span><h3>Pick a task</h3><p class="muted">Choose an available typing exercise and read its passage carefully.</p></article>
+   <article class="card step-card"><span class="step-no">03</span><h3>Practice & submit</h3><p class="muted">Type the passage, submit your work, and check your review status.</p></article>
+  </div>
+ </section>
+ <section class="landing-section feature-section">
+  <div class="section-heading"><div class="eyebrow">Built for steady improvement</div><h2>Everything you need to practise</h2></div>
+  <div class="features-grid">
+   <article class="feature-item"><span class="feature-icon">⌨</span><div><h3>Typing exercises</h3><p class="muted">Work through structured passages at your own pace.</p></div></article>
+   <article class="feature-item"><span class="feature-icon">◷</span><div><h3>Time awareness</h3><p class="muted">Use task timers to understand your practice pace.</p></div></article>
+   <article class="feature-item"><span class="feature-icon">◎</span><div><h3>Accuracy feedback</h3><p class="muted">See how closely your typed work matches the passage.</p></div></article>
+   <article class="feature-item"><span class="feature-icon">↗</span><div><h3>Personal dashboard</h3><p class="muted">Keep your submissions and practice progress together.</p></div></article>
+  </div>
+ </section>
+ <section class="final-cta card"><div><div class="eyebrow">Ready when you are</div><h2>Make your next practice session count.</h2><p class="muted">Sign in to open your EasyTypingJobs workspace.</p></div><button class="primary" onclick="showLogin()">Open my workspace →</button></section>
+<div class="site-footer">EasyTypingJobs · <a href="#" onclick="showUtilityPage('help');return false">Help</a> · <a href="#" onclick="showUtilityPage('privacy');return false">Privacy</a> · <a href="#" onclick="showUtilityPage('terms');return false">Terms</a></div>
+</section>
+\n<section id="loginView" class="login-shell hidden">
+ <div class="login-card">
+  <div class="login-form-panel">
+   <div class="login-brand">Easy<span>Typing</span>Jobs</div>
+   <div class="login-form-content">
+    <div class="login-mark">ETJ</div>
+    <h1>Log in</h1>
+    <p class="login-subtitle">Welcome back. Your practice space is ready.</p>
+    <form onsubmit="login();return false">
+     <div class="field-wrap"><label for="customerId">Login with Customer ID</label><input id="customerId" autocomplete="username" placeholder="Enter your Customer ID" required></div>
+     <div class="field-wrap"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+     <button class="login-submit" type="submit">Log in</button>
+    </form>
+    <p id="loginMsg" class="login-message" role="status"></p>
+    <a class="forgot-link" href="#" onclick="event.preventDefault();showUtilityPage('forgot')">Forgot login or password?</a>
+   </div>
+   <div class="login-bottom">A calm space to practise, learn and improve.</div>
+  </div>
+  <div class="paper-art" aria-hidden="true">
+   <svg viewBox="0 0 430 550" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+     <filter id="paperShadow" x="-30%" y="-20%" width="170%" height="150%"><feDropShadow dx="-5" dy="5" stdDeviation="7" flood-color="#172b21" flood-opacity=".28"/></filter>
+     <filter id="leafShadow" x="-30%" y="-30%" width="170%" height="170%"><feDropShadow dx="2" dy="5" stdDeviation="3" flood-color="#10251b" flood-opacity=".42"/></filter>
+     <linearGradient id="sagePaper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edf2ee"/><stop offset="1" stop-color="#cbd9d0"/></linearGradient>
+     <linearGradient id="midPaper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#789283"/><stop offset="1" stop-color="#4e6c5b"/></linearGradient>
+     <linearGradient id="deepPaper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#365544"/><stop offset="1" stop-color="#1e392c"/></linearGradient>
+    </defs>
+    <rect width="430" height="550" fill="#e8eee9"/>
+    <path d="M145 -20 C70 75 215 125 132 220 C50 315 195 380 110 570 L450 570 L450 -20Z" fill="url(#sagePaper)" filter="url(#paperShadow)"/>
+    <path d="M225 -20 C145 85 275 140 198 235 C120 335 268 405 182 570 L450 570 L450 -20Z" fill="url(#midPaper)" filter="url(#paperShadow)"/>
+    <path d="M305 -20 C230 85 360 155 278 245 C200 340 345 420 260 570 L450 570 L450 -20Z" fill="url(#deepPaper)" filter="url(#paperShadow)"/>
+    <path d="M360 0 C300 70 395 135 330 215 C270 285 385 365 315 550 L450 550 L450 0Z" fill="#142f24" opacity=".55"/>
+    <g filter="url(#leafShadow)" stroke="#1d352a" stroke-width="3" stroke-linecap="round" fill="#355446">
+     <path d="M395 12 Q310 105 285 220" fill="none" stroke-width="5"/>
+     <path d="M377 40 Q330 15 320 0 Q350 5 377 40Z"/><path d="M365 57 Q315 45 300 25 Q335 29 365 57Z"/>
+     <path d="M350 82 Q300 72 282 50 Q320 55 350 82Z"/><path d="M338 109 Q290 108 267 88 Q308 87 338 109Z"/>
+     <path d="M325 137 Q282 146 252 129 Q290 119 325 137Z"/><path d="M312 166 Q270 183 239 169 Q277 151 312 166Z"/>
+     <path d="M390 28 Q405 2 430 -8 Q419 23 390 28Z"/><path d="M378 56 Q415 34 440 38 Q419 62 378 56Z"/>
+     <path d="M365 85 Q407 69 432 80 Q405 98 365 85Z"/><path d="M350 116 Q392 107 420 122 Q388 137 350 116Z"/>
+    </g>
+    <g filter="url(#leafShadow)" transform="translate(430 550) rotate(180)" stroke="#1d352a" stroke-width="3" stroke-linecap="round" fill="#42634f">
+     <path d="M395 12 Q310 105 285 220" fill="none" stroke-width="5"/>
+     <path d="M377 40 Q330 15 320 0 Q350 5 377 40Z"/><path d="M365 57 Q315 45 300 25 Q335 29 365 57Z"/>
+     <path d="M350 82 Q300 72 282 50 Q320 55 350 82Z"/><path d="M338 109 Q290 108 267 88 Q308 87 338 109Z"/>
+     <path d="M325 137 Q282 146 252 129 Q290 119 325 137Z"/><path d="M312 166 Q270 183 239 169 Q277 151 312 166Z"/>
+     <path d="M390 28 Q405 2 430 -8 Q419 23 390 28Z"/><path d="M378 56 Q415 34 440 38 Q419 62 378 56Z"/>
+     <path d="M365 85 Q407 69 432 80 Q405 98 365 85Z"/><path d="M350 116 Q392 107 420 122 Q388 137 350 116Z"/>
+    </g>
+    <g fill="#a9bdaf" opacity=".75"><circle cx="245" cy="270" r="3"/><circle cx="282" cy="300" r="2"/><circle cx="224" cy="340" r="2"/></g>
+   </svg>
+   <div class="art-caption"><span>GROW WITH EVERY SESSION</span><b>Practice with purpose.</b></div>
+  </div>
+ </div>
+</section>
+<section id="utilityView" class="utility-shell hidden"><div class="card utility-card"><div class="eyebrow">EASYTYPINGJOBS</div><h1 id="utilityTitle">Help & Support</h1><div id="utilityContent" class="muted"></div><div class="row utility-actions"><button onclick="showLanding()">Home</button><button class="primary" onclick="showLogin()">Back to login</button></div></div></section>
+<main id="appView" class="hidden">
+ <section class="app-welcome"><div class="eyebrow">YOUR LEARNING WORKSPACE</div><h1>Welcome, <span id="welcomeName">Learner</span>.</h1><p class="muted">Build typing skills with focused practice, research reading and clear progress reports.</p></section>
+ <nav class="app-nav" aria-label="Workspace pages">
+  <button class="app-nav-btn active" data-page="dashboard" onclick="showAppPage('dashboard')">Dashboard</button>
+  <button class="app-nav-btn" data-page="research" onclick="showAppPage('research')">Research Papers</button>
+  <button class="app-nav-btn" data-page="results" onclick="showAppPage('results')">Results</button>
+  <button class="app-nav-btn" data-page="profile" onclick="showAppPage('profile')">My Profile</button>
+  <button class="app-nav-btn hidden" id="adminNav" data-page="admin" onclick="showAppPage('admin')">Admin Panel</button>
+ </nav>
+ <section id="page-dashboard" class="app-page">
+  <div class="grid"><div class="card stat"><small>Practice points</small><strong id="points">0</strong></div><div class="card stat"><small>Approved tasks</small><strong id="completed">0</strong></div><div class="card stat"><small>Awaiting review</small><strong id="pending">0</strong></div></div>
+  <div class="section"><h2>Your next step</h2></div>
+  <div class="dashboard-actions">
+   <article class="card action-card"><span class="feature-icon">⌕</span><div><h3>Explore Research Papers</h3><p class="muted">Read company research material and practise typing it accurately.</p><button class="primary" onclick="showAppPage('research')">Browse papers →</button></div></article>
+   <article class="card action-card"><span class="feature-icon">▤</span><div><h3>Review your results</h3><p class="muted">Track typing speed, accuracy and submission status.</p><button onclick="showAppPage('results')">View results →</button></div></article>
+  </div>
+  <div class="section"><h2>Recent activity</h2></div><div class="card"><div id="recentActivity" class="muted">Loading…</div></div>
+ </section>
+ <section id="page-research" class="app-page hidden"><div class="section"><div><div class="eyebrow">READ · TYPE · LEARN</div><h2>Company Research Papers</h2><p class="muted">Choose a published paper to practise careful, accurate typing.</p></div></div><div id="researchPapers" class="tasks"><div class="card muted">Loading research papers…</div></div></section>
+ <section id="page-results" class="app-page hidden"><div class="section"><div><div class="eyebrow">YOUR IMPROVEMENT</div><h2>Results & Submissions</h2><p class="muted">Review speed, accuracy and admin feedback.</p></div></div><div class="card"><div id="resultsList" class="muted">Loading results…</div></div></section>
+ <section id="page-profile" class="app-page hidden"><div class="section"><div><div class="eyebrow">ACCOUNT</div><h2>My Profile</h2><p class="muted">Your account information.</p></div></div><div class="card profile-card"><div class="profile-avatar" id="profileAvatar">L</div><div><h3 id="profileName">Learner</h3><p class="muted" id="profileCode">Customer ID</p><span class="pill" id="profileRole">Learner account</span></div></div><div class="notice">For account access or password assistance, contact your administrator. Never share your password.</div></section>
+ <section id="page-admin" class="app-page hidden">
+  <div class="section"><h2>Admin Control Centre</h2><span class="pill">Admin access</span></div>
+  <div class="grid"><div class="card stat"><small>Registered profiles</small><strong id="usersCount">—</strong></div><div class="card stat"><small>Published tasks</small><strong id="tasksCount">—</strong></div><div class="card stat"><small>Pending reviews</small><strong id="reviewsCount">—</strong></div></div>
+  <div class="section"><h2>Review submissions</h2></div><div class="card" id="reviews">Loading…</div>
+  <div class="section"><h2>Publish a research paper</h2></div><div class="card">
+   <label for="newCompany">Company / research topic</label><input id="newCompany" placeholder="e.g. Renewable energy industry">
+   <label for="newTitle">Paper title</label><input id="newTitle" placeholder="Research paper title">
+   <label for="newPassage">Research paper text</label><textarea id="newPassage" placeholder="Add the original research text learners will type…"></textarea>
+   <div class="grid"><div><label for="newPages">Pages</label><input id="newPages" type="number" min="1" max="20" value="1"></div><div><label for="newTime">Time limit (minutes)</label><input id="newTime" type="number" min="1" max="240" value="20"></div><div><label for="newPoints">Practice points</label><input id="newPoints" type="number" min="1" max="100" value="10"></div></div>
+   <button class="primary" onclick="publishTask()">Publish research paper</button><p id="publishMsg" class="muted"></p>
+  </div>
+ </section>
+ <footer class="site-footer">EasyTypingJobs · Learning and typing practice · <a href="#" onclick="showUtilityPage('help');return false">Help</a> · <a href="#" onclick="showUtilityPage('privacy');return false">Privacy</a> · <a href="#" onclick="showUtilityPage('terms');return false">Terms</a></footer>
+</main>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.90.1"></script>
+<script>
+const SUPABASE_URL='https://mqodtwqwivcpilxpeces.supabase.co';
+const SUPABASE_KEY='sb_publishable_UKCBspA7sMFwz9Us2cKNIw_yTLbyd1T';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null,currentProfile=null,activeTask=null,timerStart=0,timerTick=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showLanding(){document.body.classList.remove('login-mode');$('landingView').classList.remove('hidden');$('loginView').classList.add('hidden');$('utilityView').classList.add('hidden');$('appView').classList.add('hidden');$('navHome').classList.add('hidden');$('navLogin').classList.remove('hidden')}
+function showLogin(){document.body.classList.add('login-mode');$('landingView').classList.add('hidden');$('loginView').classList.remove('hidden');$('utilityView').classList.add('hidden');$('appView').classList.add('hidden');$('navHome').classList.remove('hidden');$('navLogin').classList.add('hidden')}
+function showUtilityPage(page){
+ const pages={
+  forgot:['Forgot Password',"<p>EasyTypingJobs accounts are created by an administrator using a Customer ID. If you cannot sign in, contact your administrator and request a password reset.</p><p>For your security, never send your current password in a message.</p>"],
+  help:['Help & Support',"<h3>How do I start?</h3><p>Sign in, open Research Papers, choose a published paper and type the passage shown.</p><h3>How are results calculated?</h3><p>Your results show estimated typing speed and character-level accuracy. Submissions may be reviewed by an administrator.</p><h3>What are points?</h3><p>Points are non-cash practice progress markers. They cannot be withdrawn, transferred or exchanged for money or goods.</p>"],
+  privacy:['Privacy Policy',"<p>EasyTypingJobs stores account details, typing submissions, timing and progress information to operate the learning workspace.</p><p>Access is limited by account permissions and database security rules. Do not enter sensitive personal information into typing passages or submissions.</p><p>For account data questions, contact your platform administrator.</p>"],
+  terms:['Terms & Conditions',"<p>EasyTypingJobs is a learning and typing-practice platform. Use it respectfully and submit only content you are permitted to use.</p><p>Practice points are non-cash, non-transferable and have no redemption value. They are not wages, earnings or a payment balance.</p><p>Administrators may review submissions and manage published practice material.</p>"]
+ };
+ const item=pages[page]||pages.help;$('utilityTitle').textContent=item[0];$('utilityContent').innerHTML=item[1];
+ document.body.classList.remove('login-mode');$('landingView').classList.add('hidden');$('loginView').classList.add('hidden');$('appView').classList.add('hidden');$('utilityView').classList.remove('hidden');$('navHome').classList.remove('hidden');$('navLogin').classList.add('hidden');
+}
+async function login(){
+ const code=$('customerId').value.trim().toLowerCase(),pass=$('password').value;
+ if(!/^[a-z0-9-]{4,32}$/.test(code)||!pass){$('loginMsg').textContent='Enter a valid Customer ID and password.';return}
+ $('loginMsg').textContent='Signing in…';
+ const {data,error}=await db.auth.signInWithPassword({email:code+'@easytypingjobs.invalid',password:pass});
+ if(error){$('loginMsg').textContent='Sign in failed. Check your ID and password or contact the administrator.';return}
+ await startApp(data.user);
+}
+async function startApp(user){
+ currentUser=user;
+ const {data:profile,error}=await db.from('profiles').select('*').eq('user_id',user.id).single();
+ if(error||!profile){await db.auth.signOut();$('loginMsg').textContent='Your profile is not active yet. Contact the administrator.';return}
+ currentProfile=profile;
+ $('landingView').classList.add('hidden');$('loginView').classList.add('hidden');$('utilityView').classList.add('hidden');$('appView').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('navHome').classList.add('hidden');$('navLogin').classList.add('hidden');
+ $('welcomeName').textContent=profile.display_name||'Learner';$('adminNav').classList.toggle('hidden',profile.role!=='admin');
+ await showAppPage(profile.role==='admin'?'admin':'dashboard');
+}
+async function logout(){await db.auth.signOut();if(timerTick)clearInterval(timerTick);currentUser=null;currentProfile=null;$('appView').classList.add('hidden');$('logoutBtn').classList.add('hidden');showLanding()}
+async function showAppPage(page){
+ if(page==='admin'&&currentProfile?.role!=='admin')page='dashboard';
+ document.querySelectorAll('.app-page').forEach(el=>el.classList.add('hidden'));
+ $('page-'+page)?.classList.remove('hidden');
+ document.querySelectorAll('.app-nav-btn').forEach(el=>el.classList.toggle('active',el.dataset.page===page));
+ if(page==='dashboard')await loadDashboard();
+ if(page==='research')await loadResearchPapers();
+ if(page==='results')await loadResults();
+ if(page==='profile')renderProfile();
+ if(page==='admin')await loadAdmin();
+}
+async function loadDashboard(){
+ const [subs,ledger]=await Promise.all([
+  db.from('submissions').select('id,status,accuracy,created_at,task_id').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(6),
+  db.from('points_ledger').select('points,reason,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false})
+ ]);
+ if(subs.error||ledger.error){$('recentActivity').textContent='Unable to load activity. Please refresh.';return}
+ $('points').textContent=ledger.data.reduce((n,x)=>n+x.points,0);
+ $('completed').textContent=subs.data.filter(x=>x.status==='approved').length;
+ $('pending').textContent=subs.data.filter(x=>x.status==='pending').length;
+ $('recentActivity').innerHTML=subs.data.length?subs.data.map(s=>'<div class="review"><b>Task #'+s.task_id+'</b> · '+esc(s.status)+' · '+Number(s.accuracy).toFixed(1)+'% accuracy</div>').join(''):'No activity yet. Open Research Papers to begin your first session.';
+}
+async function loadResearchPapers(){
+ const {data,error}=await db.from('tasks').select('id,title,passage,pages,time_limit_minutes,points,company_name').eq('is_published',true).eq('task_type','research_paper').order('id');
+ if(error){$('researchPapers').innerHTML='<div class="card">Could not load research papers. Please refresh.</div>';return}
+ if(!data.length){$('researchPapers').innerHTML='<div class="card"><div class="eyebrow">COMING SOON</div><h3>No research papers published yet</h3><p class="muted">Your administrator can add company research papers from the Admin Panel. They will appear here once published.</p></div>';return}
+ $('researchPapers').innerHTML=data.map(t=>'<article class="card task"><span class="pill">RESEARCH PAPER</span><div class="paper-meta">'+esc(t.company_name)+'</div><h3>'+esc(t.title)+'</h3><p>'+esc(t.passage.slice(0,150))+(t.passage.length>150?'…':'')+'</p><div><span class="pill">'+t.pages+' page(s)</span><span class="pill">'+t.time_limit_minutes+' min</span><span class="pill">'+t.points+' practice points</span></div><p><button class="primary" onclick="openTask('+t.id+')">Start typing</button></p></article>').join('');
+}
+async function loadResults(){
+ const {data,error}=await db.from('submissions').select('id,task_id,typed_text,elapsed_seconds,accuracy,status,created_at,reviewer_note,tasks(title,company_name)').eq('user_id',currentUser.id).order('created_at',{ascending:false});
+ if(error){$('resultsList').textContent='Could not load results. Please refresh.';return}
+ if(!data.length){$('resultsList').textContent='No submissions yet. Complete a research-paper task to see your results here.';return}
+ $('resultsList').innerHTML=data.map(s=>{
+  const mins=Math.max(s.elapsed_seconds/60,1/60),wpm=Math.round((s.typed_text.length/5)/mins),task=s.tasks||{};
+  return '<div class="review"><div class="row"><b>'+esc(task.title||('Task #'+s.task_id))+'</b><span class="pill">'+esc(s.status)+'</span></div><div class="result-metrics"><span class="pill">'+wpm+' WPM (estimated)</span><span class="pill">'+Number(s.accuracy).toFixed(1)+'% accuracy</span><span class="pill">'+s.elapsed_seconds+' sec</span><span class="pill">'+s.typed_text.length+' characters</span></div><small>'+new Date(s.created_at).toLocaleString()+'</small>'+(s.reviewer_note?'<p class="muted">Admin note: '+esc(s.reviewer_note)+'</p>':'')+'</div>';
+ }).join('');
+}
+function renderProfile(){
+ const p=currentProfile||{},name=p.display_name||'Learner';
+ $('profileName').textContent=name;$('profileAvatar').textContent=name.slice(0,1).toUpperCase();$('profileCode').textContent='Customer ID: '+(p.customer_code||'Not assigned');$('profileRole').textContent=p.role==='admin'?'Administrator':'Learner account';
+}
+function accuracy(a,b){
+ if(!b.length)return 0;const n=Math.max(a.length,b.length);let same=0;
+ for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]===b[i])same++;
+ return Math.round(same/n*10000)/100;
+}
+async function openTask(id){
+ const {data,error}=await db.from('tasks').select('*').eq('id',id).single();if(error)return alert('Paper could not be opened.');
+ const already=await db.from('submissions').select('id').eq('user_id',currentUser.id).eq('task_id',id).maybeSingle();
+ if(already.data)return alert('You have already submitted this paper.');
+ activeTask=data;timerStart=Date.now();
+ const modal=document.createElement('div');modal.id='taskModal';modal.style='position:fixed;inset:0;background:#00110feF;z-index:10;overflow:auto;padding:16px';
+ modal.innerHTML='<div class="card" style="max-width:850px;margin:24px auto"><div class="row"><div><span class="pill">'+esc(data.company_name||'Research')+'</span><h2>'+esc(data.title)+'</h2></div><button onclick="closeTask()">Close</button></div><p class="muted">Time limit: '+data.time_limit_minutes+' minutes · '+data.points+' practice points after review</p><div class="passage">'+esc(data.passage)+'</div><label for="typedWork">Type the passage below</label><textarea id="typedWork" placeholder="Start typing here…"></textarea><div class="row"><span class="pill" id="clock">Timer: 00:00</span><button class="primary" onclick="submitWork()">Submit for review</button></div><p id="taskMsg" class="muted"></p></div>';
+ document.body.appendChild(modal);timerStart=Date.now();timerTick=setInterval(()=>{let s=Math.floor((Date.now()-timerStart)/1000);$('clock').textContent='Timer: '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+}
+function closeTask(){if(timerTick)clearInterval(timerTick);$('taskModal')?.remove();activeTask=null}
+async function submitWork(){
+ const typed=$('typedWork').value.trim();if(!typed){$('taskMsg').textContent='Type the passage before submitting.';return}
+ const elapsed=Math.max(1,Math.floor((Date.now()-timerStart)/1000)),acc=accuracy(typed,activeTask.passage);
+ const {error}=await db.from('submissions').insert({user_id:currentUser.id,task_id:activeTask.id,typed_text:typed,elapsed_seconds:elapsed,accuracy:acc});
+ if(error){$('taskMsg').textContent=error.code==='23505'?'This paper was already submitted.':'Submission failed. Please try again.';return}
+ closeTask();await loadDashboard();alert('Submitted successfully. Your work is awaiting admin review.');await showAppPage('results');
+}
+async function loadAdmin(){
+ const [profiles,tasks,subs]=await Promise.all([
+  db.from('profiles').select('user_id'),
+  db.from('tasks').select('id').eq('is_published',true),
+  db.from('submissions').select('id,user_id,task_id,typed_text,elapsed_seconds,accuracy,created_at,tasks(title,company_name)').eq('status','pending').order('created_at')
+ ]);
+ if(profiles.error||tasks.error||subs.error){$('reviews').textContent='Unable to load admin data. Check admin permissions.';return}
+ $('usersCount').textContent=profiles.data.length;$('tasksCount').textContent=tasks.data.length;$('reviewsCount').textContent=subs.data.length;
+ $('reviews').innerHTML=subs.data.length?subs.data.map(s=>'<div class="review"><b>'+esc(s.tasks?.title||('Task '+s.task_id))+'</b> · '+esc(s.tasks?.company_name||'')+'<br>'+Number(s.accuracy).toFixed(1)+'% accuracy · '+Math.ceil(s.elapsed_seconds/60)+' min<br><p class="muted">'+esc(s.typed_text.slice(0,260))+'</p><div class="row"><button class="primary" onclick="review(\''+s.id+'\',\'approved\')">Approve points</button><button onclick="review(\''+s.id+'\',\'rejected\')">Reject</button></div></div>').join(''):'No pending reviews.';
+}
+async function review(id,decision){
+ const note=prompt('Optional review note:')||'';const {error}=await db.rpc('review_submission',{p_submission_id:id,p_decision:decision,p_note:note});
+ if(error){alert('Review failed: '+error.message);return}
+ await loadAdmin();alert(decision==='approved'?'Approved. Practice points awarded.':'Submission rejected.');
+}
+async function publishTask(){
+ const company=$('newCompany').value.trim(),title=$('newTitle').value.trim(),passage=$('newPassage').value.trim(),pages=Number($('newPages').value),time=Number($('newTime').value),points=Number($('newPoints').value);
+ if(!company||!title||!passage||!pages||!time||!points){$('publishMsg').textContent='Complete all research-paper fields.';return}
+ const {error}=await db.from('tasks').insert({company_name:company,title,passage,pages,time_limit_minutes:time,points,task_type:'research_paper',is_published:true});
+ $('publishMsg').textContent=error?'Could not publish paper: '+error.message:'Research paper published successfully.';
+ if(!error){$('newCompany').value='';$('newTitle').value='';$('newPassage').value='';await loadAdmin()}
+}
+db.auth.getSession().then(({data})=>{if(data.session)startApp(data.session.user);else showLanding()});
+</script></body></html>
