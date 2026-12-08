@@ -367,14 +367,19 @@ function showUtilityPage(page){
  document.body.classList.remove('login-mode');$('landingView').classList.add('hidden');$('loginView').classList.add('hidden');$('appView').classList.add('hidden');$('utilityView').classList.remove('hidden');$('navHome').classList.remove('hidden');$('navLogin').classList.add('hidden');
 }
 async function login(){
- const code=$('customerId').value.trim().toLowerCase(),pass=$('password').value;
- if(!/^[a-z0-9-]{4,32}$/.test(code)||!pass){$('loginMsg').textContent='Enter a valid Customer ID and password.';return}
+ const code=$('customerId').value.trim().toUpperCase(),pass=$('password').value;
+ if(!/^[A-Z0-9-]{4,32}$/.test(code)||!pass){$('loginMsg').textContent='Enter a valid Customer ID and password.';return}
  $('loginMsg').textContent='Signing in…';
- const {data,error}=await db.auth.signInWithPassword({email:code+'@easytypingjobs.invalid',password:pass});
- if(error){$('loginMsg').textContent='Sign in failed. Check your ID and password or contact the administrator.';return}
- const {data:profile}=await db.from('profiles').select('role,customer_code').eq('user_id',data.user.id).maybeSingle();
- if(!profile||!profile.customer_code||!(['admin','user'].includes(profile.role))){await db.auth.signOut();$('loginMsg').textContent='This account has not been activated by the administrator.';return}
- await startApp(data.user);
+ const {data:loginData,error:loginError}=await db.functions.invoke('customer-id-login',{body:{customerId:code,password:pass}});
+ if(loginError||!loginData?.access_token||!loginData?.refresh_token){
+  $('loginMsg').textContent=loginError?.context?.status===429?'Too many attempts. Please wait 10 minutes and try again.':'Sign in failed. Check your ID and password or contact the administrator.';
+  return;
+ }
+ const {data:sessionData,error:sessionError}=await db.auth.setSession({access_token:loginData.access_token,refresh_token:loginData.refresh_token});
+ if(sessionError||!sessionData?.user){$('loginMsg').textContent='Sign in failed. Please try again or contact the administrator.';return}
+ const {data:profile,error:profileError}=await db.from('profiles').select('role,customer_code').eq('user_id',sessionData.user.id).maybeSingle();
+ if(profileError||!profile||!profile.customer_code||!(['admin','user'].includes(profile.role))){await db.auth.signOut();$('loginMsg').textContent='This account has not been activated by the administrator.';return}
+ await startApp(sessionData.user);
 }
 async function startApp(user){
  currentUser=user;
