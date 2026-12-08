@@ -88,6 +88,128 @@ body.login-mode .brand span{color:#668875}body.login-mode .nav button{background
 .utility-shell{min-height:70vh;display:grid;place-items:center;padding:36px 0}.utility-card{width:min(680px,100%);padding:30px}.utility-card h1{margin:8px 0 18px}.utility-card p,.utility-card li{line-height:1.7}.utility-actions{margin-top:24px;justify-content:flex-start}
 .site-footer a{color:var(--sage);margin:0 5px;text-decoration:none}.site-footer a:hover{text-decoration:underline}
 @media(max-width:650px){.dashboard-actions{grid-template-columns:1fr}.app-nav{position:static}.app-nav-btn{padding:9px 12px}.utility-card{padding:20px}.action-card{flex-direction:column}}
+
+/* Responsive layout pass: phone, tablet and desktop */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:320px;overflow-x:hidden}
+img,svg,video,canvas{max-width:100%}
+button,input,textarea{max-width:100%}
+button{min-height:42px;touch-action:manipulation}
+.wrap{width:min(100%,1200px)}
+.top{width:100%}
+.nav{align-items:center}
+.landing-hero{width:100%;min-width:0}
+.hero-copy,.hero-visual,.card,.task,.feature-item{min-width:0}
+.hero-copy h1{overflow-wrap:anywhere}
+.lead{max-width:62ch}
+.app-welcome,.app-page{min-width:0}
+.app-nav{max-width:100%;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:thin}
+.app-nav-btn{flex:0 0 auto;white-space:nowrap}
+.grid,.tasks,.dashboard-actions,.steps-grid,.features-grid{min-width:0}
+.grid>* ,.tasks>* ,.dashboard-actions>*{min-width:0}
+.card{overflow-wrap:anywhere}
+.passage{overflow-wrap:anywhere;word-break:normal}
+#taskModal{padding:clamp(8px,2vw,20px)!important}
+#taskModal>.card{width:min(100%,850px);max-height:calc(100dvh - 32px);overflow:auto;padding:clamp(14px,3vw,26px)}
+#typedWork{min-height:180px}
+.utility-card{max-width:100%;overflow-wrap:anywhere}
+@media(min-width:1100px){
+ .wrap{padding:22px 28px}
+ .landing-hero{grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:clamp(28px,4vw,56px)}
+ .tasks{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .app-nav{position:sticky;top:8px}
+}
+@media(min-width:761px) and (max-width:1099px){
+ .wrap{padding:16px}
+ .landing-hero{grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);gap:20px;padding:48px 22px}
+ .hero-copy h1{font-size:clamp(38px,5.3vw,56px)}
+ .tasks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-nav{position:static}
+ .login-card{width:min(900px,100%);height:auto;min-height:520px}
+ .login-form-panel{padding:28px clamp(24px,4vw,42px)}
+}
+@media(max-width:760px){
+ body{font-size:14px}
+ .wrap{padding:12px}
+ .top{top:0;padding:12px 14px;border-radius:16px}
+ .brand{font-size:18px}
+ .nav{gap:6px}
+ .nav button{padding:9px 12px}
+ .landing-hero{min-height:0;grid-template-columns:1fr;padding:36px 18px 26px;gap:24px}
+ .hero-copy h1{font-size:clamp(34px,8vw,52px);letter-spacing:-1.2px}
+ .lead{font-size:15px;line-height:1.65}
+ .hero-visual{padding:18px}
+ .visual-title{font-size:clamp(27px,7vw,34px)}
+ .visual-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .feature-strip,.steps-grid,.features-grid,.tasks,.grid,.dashboard-actions{grid-template-columns:1fr}
+ .landing-section{padding-top:44px}
+ .final-cta{margin:42px 0 24px;padding:22px}
+ .app-welcome{padding:26px 2px 16px}
+ .app-welcome h1{font-size:clamp(28px,7vw,40px)}
+ .app-nav{margin:8px 0 18px;padding:7px;gap:5px;border-radius:13px}
+ .app-nav-btn{font-size:12px;padding:9px 12px}
+ .section{align-items:flex-start;flex-direction:column;margin:22px 0 12px}
+ .section h2{font-size:19px}
+ .card{padding:15px;border-radius:16px}
+ .profile-card{align-items:flex-start}
+ .utility-shell{padding:20px 0;min-height:60vh}
+ .utility-card{padding:20px}
+}
+@media(max-width:480px){
+ .wrap{padding:9px}
+ .top{gap:10px}
+ .brand{font-size:16px}
+ .nav button{font-size:12px;padding:8px 10px}
+ .hero-actions{display:grid;grid-template-columns:1fr;gap:9px}
+ .hero-actions button{width:100%}
+ .trust-line{font-size:11px;gap:7px}
+ .visual-stats b{font-size:16px}
+ .visual-stats small{font-size:9px}
+ .feature-item{padding:16px}
+ .step-card{padding:18px}
+ .app-nav-btn{padding:9px 10px;font-size:11px}
+ .stat strong{font-size:25px}
+ .action-card{gap:10px}
+ .action-card button{width:100%}
+ .profile-card{gap:12px}
+ .profile-avatar{width:48px;height:48px;flex:0 0 48px}
+ .row{align-items:stretch}
+ .row>*{max-width:100%}
+ .row button{flex:1}
+ .utility-actions{flex-direction:column}
+ .utility-actions button{width:100%}
+ #taskModal>.card{margin:0 auto!important;border-radius:16px}
+ #taskModal .row{gap:8px}
+ #taskModal .row button{width:100%}
+}
+@media(max-width:360px){
+ .wrap{padding:7px}
+ .top{padding:10px}
+ .brand{font-size:15px}
+ .nav{gap:4px}
+ .nav button{padding:7px 8px;font-size:11px}
+ .landing-hero{padding:28px 14px 20px}
+ .hero-copy h1{font-size:32px}
+ .card{padding:13px}
+ .app-nav-btn{padding:8px 9px}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:900px){
+ body.login-mode .wrap{padding:8px}
+ .login-shell{padding:4px 0}
+ .login-card{min-height:0;height:auto;max-width:760px}
+ .login-form-panel{margin:12px;padding:18px;min-height:0}
+ .login-form-content{margin:14px auto}
+ .paper-art{min-height:100%}
+ .art-caption{bottom:12px;left:14px}
+ .art-caption b{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style></head>
 <body><div class="wrap">
 <header class="top"><div class="brand">Easy<span>Typing</span>Jobs</div><div class="nav"><button id="navHome" onclick="showLanding()">Home</button><button id="navLogin" onclick="showLogin()">Sign in</button><button id="logoutBtn" class="hidden" onclick="logout()">Sign out</button></div></header>
