@@ -140,16 +140,11 @@ body.login-mode .brand span{color:#668875}body.login-mode .nav button{background
     <h1>Log in</h1>
     <p class="login-subtitle">Welcome back. Your practice space is ready.</p>
     <form onsubmit="login();return false">
-     <div class="field-wrap"><label for="customerId">Login, email or phone number</label><input id="customerId" autocomplete="username" placeholder="Enter your Customer ID" required></div>
+     <div class="field-wrap"><label for="customerId">Login with Customer ID</label><input id="customerId" autocomplete="username" placeholder="Enter your Customer ID" required></div>
      <div class="field-wrap"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
      <button class="login-submit" type="submit">Log in</button>
     </form>
     <p id="loginMsg" class="login-message" role="status"></p>
-    <div class="social-divider"><span>or log in with</span></div>
-    <div class="social-buttons" aria-label="Social login options">
-     <div class="social-icon google-icon" aria-label="Google sign-in option" title="Google"><b>G</b></div>
-     <div class="social-icon microsoft-icon" aria-label="Microsoft sign-in option" title="Microsoft"><i></i><i></i><i></i><i></i></div>
-    </div>
     <a class="forgot-link" href="#" onclick="event.preventDefault();showUtilityPage('forgot')">Forgot login or password?</a>
    </div>
    <div class="login-bottom">A calm space to practise, learn and improve.</div>
