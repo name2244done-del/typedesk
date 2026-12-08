@@ -3,11 +3,28 @@
 A points-only typing practice platform using Supabase and a responsive Evergreen & Sage interface.
 
 ## Features
-- Customer ID + password sign-in (administrator-provisioned accounts)
-- 24 starter typing exercises, with timer and text submission
-- Accuracy estimate and submission status
-- Admin review queue and task publishing
-- Non-cash points ledger; points cannot be withdrawn, transferred, or redeemed
+- Public landing page and Customer ID + password sign-in
+- Dashboard, Company Research Papers, Results, Profile and role-restricted Admin pages
+- Forgot Password help page plus Help, Privacy and Terms information pages
+- 24 starter typing exercises and 3 original company-overview research papers
+- Timed typing submissions, estimated WPM, character accuracy and review status
+- Admin review queue and research-paper publishing
+- Non-cash practice points; points cannot be withdrawn, transferred, or redeemed
+
+## Page order
+1. Landing
+2. Login
+3. Dashboard
+4. Research Papers
+5. Results
+6. Profile
+7. Admin Panel (admins only)
+8. Forgot Password
+9. Help & Support
+10. Privacy Policy
+11. Terms & Conditions
+
+These are views in a single-page static app, not separate URL routes. Password resets are administrator-assisted because accounts use internal Customer ID login addresses.
 
 ## Supabase
 Project: `easytypingjobs` (Mumbai / ap-south-1)
