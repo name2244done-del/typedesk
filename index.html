@@ -234,7 +234,19 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null,currentProfile=null,activeTask=null,timerStart=0,timerTick=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function showLanding(){ document.body.classList.remove("login-mode"); $("landingView").classList.remove("hidden"); $("loginView").classList.add("hidden"); $("appView").classList.add("hidden"); $("navHome").classList.add("hidden"); $("navLogin").classList.remove("hidden"); }\nfunction showLogin(){ document.body.classList.add("login-mode"); $("landingView").classList.add("hidden"); $("loginView").classList.remove("hidden"); $("appView").classList.add("hidden"); $("navHome").classList.remove("hidden"); $("navLogin").classList.add("hidden"); }\n\nasync function login(){
+function showLanding(){document.body.classList.remove('login-mode');$('landingView').classList.remove('hidden');$('loginView').classList.add('hidden');$('utilityView').classList.add('hidden');$('appView').classList.add('hidden');$('navHome').classList.add('hidden');$('navLogin').classList.remove('hidden')}
+function showLogin(){document.body.classList.add('login-mode');$('landingView').classList.add('hidden');$('loginView').classList.remove('hidden');$('utilityView').classList.add('hidden');$('appView').classList.add('hidden');$('navHome').classList.remove('hidden');$('navLogin').classList.add('hidden')}
+function showUtilityPage(page){
+ const pages={
+  forgot:['Forgot Password',"<p>EasyTypingJobs accounts are created by an administrator using a Customer ID. If you cannot sign in, contact your administrator and request a password reset.</p><p>For your security, never send your current password in a message.</p>"],
+  help:['Help & Support',"<h3>How do I start?</h3><p>Sign in, open Research Papers, choose a published paper and type the passage shown.</p><h3>How are results calculated?</h3><p>Your results show estimated typing speed and character-level accuracy. Submissions may be reviewed by an administrator.</p><h3>What are points?</h3><p>Points are non-cash practice progress markers. They cannot be withdrawn, transferred or exchanged for money or goods.</p>"],
+  privacy:['Privacy Policy',"<p>EasyTypingJobs stores account details, typing submissions, timing and progress information to operate the learning workspace.</p><p>Access is limited by account permissions and database security rules. Do not enter sensitive personal information into typing passages or submissions.</p><p>For account data questions, contact your platform administrator.</p>"],
+  terms:['Terms & Conditions',"<p>EasyTypingJobs is a learning and typing-practice platform. Use it respectfully and submit only content you are permitted to use.</p><p>Practice points are non-cash, non-transferable and have no redemption value. They are not wages, earnings or a payment balance.</p><p>Administrators may review submissions and manage published practice material.</p>"]
+ };
+ const item=pages[page]||pages.help;$('utilityTitle').textContent=item[0];$('utilityContent').innerHTML=item[1];
+ document.body.classList.remove('login-mode');$('landingView').classList.add('hidden');$('loginView').classList.add('hidden');$('appView').classList.add('hidden');$('utilityView').classList.remove('hidden');$('navHome').classList.remove('hidden');$('navLogin').classList.add('hidden');
+}
+async function login(){
  const code=$('customerId').value.trim().toLowerCase(),pass=$('password').value;
  if(!/^[a-z0-9-]{4,32}$/.test(code)||!pass){$('loginMsg').textContent='Enter a valid Customer ID and password.';return}
  $('loginMsg').textContent='Signing in…';
@@ -247,53 +259,95 @@ async function startApp(user){
  const {data:profile,error}=await db.from('profiles').select('*').eq('user_id',user.id).single();
  if(error||!profile){await db.auth.signOut();$('loginMsg').textContent='Your profile is not active yet. Contact the administrator.';return}
  currentProfile=profile;
- $('landingView').classList.add('hidden');$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('navHome').classList.add('hidden');$('navLogin').classList.add('hidden');
- $('adminPanel').classList.toggle('hidden',profile.role!=='admin');$('userPanel').classList.toggle('hidden',profile.role==='admin');
- if(profile.role==='admin')await loadAdmin();else await loadUser();
+ $('landingView').classList.add('hidden');$('loginView').classList.add('hidden');$('utilityView').classList.add('hidden');$('appView').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('navHome').classList.add('hidden');$('navLogin').classList.add('hidden');
+ $('welcomeName').textContent=profile.display_name||'Learner';$('adminNav').classList.toggle('hidden',profile.role!=='admin');
+ await showAppPage(profile.role==='admin'?'admin':'dashboard');
 }
-async function logout(){await db.auth.signOut();document.body.classList.remove('login-mode');currentUser=null;currentProfile=null;$('appView').classList.add('hidden');$('loginView').classList.add('hidden');$('landingView').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('navHome').classList.add('hidden');$('navLogin').classList.remove('hidden')}
-async function loadUser(){
- const [tasks,subs,ledger]=await Promise.all([
-  db.from('tasks').select('*').eq('is_published',true).order('id'),
-  db.from('submissions').select('id,status,accuracy,created_at,task_id').eq('user_id',currentUser.id).order('created_at',{ascending:false}),
+async function logout(){await db.auth.signOut();if(timerTick)clearInterval(timerTick);currentUser=null;currentProfile=null;$('appView').classList.add('hidden');$('logoutBtn').classList.add('hidden');showLanding()}
+async function showAppPage(page){
+ if(page==='admin'&&currentProfile?.role!=='admin')page='dashboard';
+ document.querySelectorAll('.app-page').forEach(el=>el.classList.add('hidden'));
+ $('page-'+page)?.classList.remove('hidden');
+ document.querySelectorAll('.app-nav-btn').forEach(el=>el.classList.toggle('active',el.dataset.page===page));
+ if(page==='dashboard')await loadDashboard();
+ if(page==='research')await loadResearchPapers();
+ if(page==='results')await loadResults();
+ if(page==='profile')renderProfile();
+ if(page==='admin')await loadAdmin();
+}
+async function loadDashboard(){
+ const [subs,ledger]=await Promise.all([
+  db.from('submissions').select('id,status,accuracy,created_at,task_id').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(6),
   db.from('points_ledger').select('points,reason,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false})
  ]);
- if(tasks.error||subs.error||ledger.error){$('tasks').textContent='Unable to load your workspace. Please refresh.';return}
- $('tasks').innerHTML=tasks.data.map(t=>'<article class="card task"><span class="pill">TASK '+t.id+'</span><h3>'+esc(t.title)+'</h3><p>'+esc(t.passage.slice(0,135))+'…</p><div><span class="pill">'+t.pages+' page(s)</span><span class="pill">'+t.time_limit_minutes+' min</span><span class="pill">'+t.points+' points</span></div><p><button class="primary" onclick="openTask('+t.id+')">Start practice</button></p></article>').join('');
- const sum=ledger.data.reduce((a,x)=>a+x.points,0);$('points').textContent=sum;$('completed').textContent=subs.data.filter(x=>x.status==='approved').length;$('pending').textContent=subs.data.filter(x=>x.status==='pending').length;
- $('mySubmissions').innerHTML=subs.data.length?subs.data.map(s=>'<div class="review"><b>Task '+s.task_id+'</b> · '+esc(s.status)+' · '+s.accuracy+'% accuracy</div>').join(''):'No submissions yet.';
- $('ledger').innerHTML=ledger.data.length?ledger.data.map(x=>'<div class="review"><b>+'+x.points+' points</b> · '+esc(x.reason)+'</div>').join(''):'No points awarded yet.';
+ if(subs.error||ledger.error){$('recentActivity').textContent='Unable to load activity. Please refresh.';return}
+ $('points').textContent=ledger.data.reduce((n,x)=>n+x.points,0);
+ $('completed').textContent=subs.data.filter(x=>x.status==='approved').length;
+ $('pending').textContent=subs.data.filter(x=>x.status==='pending').length;
+ $('recentActivity').innerHTML=subs.data.length?subs.data.map(s=>'<div class="review"><b>Task #'+s.task_id+'</b> · '+esc(s.status)+' · '+Number(s.accuracy).toFixed(1)+'% accuracy</div>').join(''):'No activity yet. Open Research Papers to begin your first session.';
+}
+async function loadResearchPapers(){
+ const {data,error}=await db.from('tasks').select('id,title,passage,pages,time_limit_minutes,points,company_name').eq('is_published',true).eq('task_type','research_paper').order('id');
+ if(error){$('researchPapers').innerHTML='<div class="card">Could not load research papers. Please refresh.</div>';return}
+ if(!data.length){$('researchPapers').innerHTML='<div class="card"><div class="eyebrow">COMING SOON</div><h3>No research papers published yet</h3><p class="muted">Your administrator can add company research papers from the Admin Panel. They will appear here once published.</p></div>';return}
+ $('researchPapers').innerHTML=data.map(t=>'<article class="card task"><span class="pill">RESEARCH PAPER</span><div class="paper-meta">'+esc(t.company_name)+'</div><h3>'+esc(t.title)+'</h3><p>'+esc(t.passage.slice(0,150))+(t.passage.length>150?'…':'')+'</p><div><span class="pill">'+t.pages+' page(s)</span><span class="pill">'+t.time_limit_minutes+' min</span><span class="pill">'+t.points+' practice points</span></div><p><button class="primary" onclick="openTask('+t.id+')">Start typing</button></p></article>').join('');
+}
+async function loadResults(){
+ const {data,error}=await db.from('submissions').select('id,task_id,typed_text,elapsed_seconds,accuracy,status,created_at,reviewer_note,tasks(title,company_name)').eq('user_id',currentUser.id).order('created_at',{ascending:false});
+ if(error){$('resultsList').textContent='Could not load results. Please refresh.';return}
+ if(!data.length){$('resultsList').textContent='No submissions yet. Complete a research-paper task to see your results here.';return}
+ $('resultsList').innerHTML=data.map(s=>{
+  const mins=Math.max(s.elapsed_seconds/60,1/60),wpm=Math.round((s.typed_text.length/5)/mins),task=s.tasks||{};
+  return '<div class="review"><div class="row"><b>'+esc(task.title||('Task #'+s.task_id))+'</b><span class="pill">'+esc(s.status)+'</span></div><div class="result-metrics"><span class="pill">'+wpm+' WPM (estimated)</span><span class="pill">'+Number(s.accuracy).toFixed(1)+'% accuracy</span><span class="pill">'+s.elapsed_seconds+' sec</span><span class="pill">'+s.typed_text.length+' characters</span></div><small>'+new Date(s.created_at).toLocaleString()+'</small>'+(s.reviewer_note?'<p class="muted">Admin note: '+esc(s.reviewer_note)+'</p>':'')+'</div>';
+ }).join('');
+}
+function renderProfile(){
+ const p=currentProfile||{},name=p.display_name||'Learner';
+ $('profileName').textContent=name;$('profileAvatar').textContent=name.slice(0,1).toUpperCase();$('profileCode').textContent='Customer ID: '+(p.customer_code||'Not assigned');$('profileRole').textContent=p.role==='admin'?'Administrator':'Learner account';
+}
+function accuracy(a,b){
+ if(!b.length)return 0;const n=Math.max(a.length,b.length);let same=0;
+ for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]===b[i])same++;
+ return Math.round(same/n*10000)/100;
 }
 async function openTask(id){
- const {data,error}=await db.from('tasks').select('*').eq('id',id).single();if(error)return alert('Task could not be opened.');
- activeTask=data;timerStart=Date.now();
+ const {data,error}=await db.from('tasks').select('*').eq('id',id).single();if(error)return alert('Paper could not be opened.');
  const already=await db.from('submissions').select('id').eq('user_id',currentUser.id).eq('task_id',id).maybeSingle();
- if(already.data)return alert('You have already submitted this task.');
+ if(already.data)return alert('You have already submitted this paper.');
+ activeTask=data;timerStart=Date.now();
  const modal=document.createElement('div');modal.id='taskModal';modal.style='position:fixed;inset:0;background:#00110feF;z-index:10;overflow:auto;padding:16px';
- modal.innerHTML='<div class="card" style="max-width:850px;margin:24px auto"><div class="row"><h2>'+esc(data.title)+'</h2><button onclick="closeTask()">Close</button></div><p class="muted">Time limit: '+data.time_limit_minutes+' minutes · '+data.points+' points after admin approval</p><div class="passage">'+esc(data.passage)+'</div><label>Type the passage below</label><textarea id="typedWork" placeholder="Start typing here…"></textarea><div class="row"><span class="pill" id="clock">Timer: 00:00</span><button class="primary" onclick="submitWork()">Submit for review</button></div><p id="taskMsg" class="muted"></p></div>';
+ modal.innerHTML='<div class="card" style="max-width:850px;margin:24px auto"><div class="row"><div><span class="pill">'+esc(data.company_name||'Research')+'</span><h2>'+esc(data.title)+'</h2></div><button onclick="closeTask()">Close</button></div><p class="muted">Time limit: '+data.time_limit_minutes+' minutes · '+data.points+' practice points after review</p><div class="passage">'+esc(data.passage)+'</div><label for="typedWork">Type the passage below</label><textarea id="typedWork" placeholder="Start typing here…"></textarea><div class="row"><span class="pill" id="clock">Timer: 00:00</span><button class="primary" onclick="submitWork()">Submit for review</button></div><p id="taskMsg" class="muted"></p></div>';
  document.body.appendChild(modal);timerStart=Date.now();timerTick=setInterval(()=>{let s=Math.floor((Date.now()-timerStart)/1000);$('clock').textContent='Timer: '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
 }
-function closeTask(){clearInterval(timerTick);$('taskModal')?.remove();activeTask=null}
-function accuracy(a,b){if(!b.length)return 0;let aa=a.trim().split(/\s+/),bb=b.trim().split(/\s+/),n=Math.max(aa.length,bb.length),ok=0;for(let i=0;i<Math.min(aa.length,bb.length);i++)if(aa[i]===bb[i])ok++;return Math.round(ok/n*10000)/100}
+function closeTask(){if(timerTick)clearInterval(timerTick);$('taskModal')?.remove();activeTask=null}
 async function submitWork(){
- const text=$('typedWork').value.trim();if(!text){$('taskMsg').textContent='Type the passage before submitting.';return}
- const elapsed=Math.max(1,Math.floor((Date.now()-timerStart)/1000)),acc=accuracy(text,activeTask.passage);
- const {error}=await db.from('submissions').insert({user_id:currentUser.id,task_id:activeTask.id,typed_text:text,elapsed_seconds:elapsed,accuracy:acc});
- if(error){$('taskMsg').textContent=error.code==='23505'?'This task was already submitted.':'Submission failed. Please try again.';return}
- closeTask();await loadUser();alert('Submitted successfully. Your work is now awaiting admin review.');
+ const typed=$('typedWork').value.trim();if(!typed){$('taskMsg').textContent='Type the passage before submitting.';return}
+ const elapsed=Math.max(1,Math.floor((Date.now()-timerStart)/1000)),acc=accuracy(typed,activeTask.passage);
+ const {error}=await db.from('submissions').insert({user_id:currentUser.id,task_id:activeTask.id,typed_text:typed,elapsed_seconds:elapsed,accuracy:acc});
+ if(error){$('taskMsg').textContent=error.code==='23505'?'This paper was already submitted.':'Submission failed. Please try again.';return}
+ closeTask();await loadDashboard();alert('Submitted successfully. Your work is awaiting admin review.');await showAppPage('results');
 }
 async function loadAdmin(){
- const [profiles,tasks,subs]=await Promise.all([db.from('profiles').select('user_id'),db.from('tasks').select('id'),db.from('submissions').select('id,user_id,task_id,typed_text,elapsed_seconds,accuracy,created_at').eq('status','pending').order('created_at')]);
+ const [profiles,tasks,subs]=await Promise.all([
+  db.from('profiles').select('user_id'),
+  db.from('tasks').select('id').eq('is_published',true),
+  db.from('submissions').select('id,user_id,task_id,typed_text,elapsed_seconds,accuracy,created_at,tasks(title,company_name)').eq('status','pending').order('created_at')
+ ]);
  if(profiles.error||tasks.error||subs.error){$('reviews').textContent='Unable to load admin data. Check admin permissions.';return}
  $('usersCount').textContent=profiles.data.length;$('tasksCount').textContent=tasks.data.length;$('reviewsCount').textContent=subs.data.length;
- $('reviews').innerHTML=subs.data.length?subs.data.map(s=>'<div class="review"><b>Task '+s.task_id+'</b> · '+s.accuracy+'% accuracy · '+Math.ceil(s.elapsed_seconds/60)+' min<br><p class="muted">'+esc(s.typed_text.slice(0,260))+'</p><div class="row"><button class="primary" onclick="review('+JSON.stringify(s.id)+',\'approved\')">Approve & award points</button><button onclick="review('+JSON.stringify(s.id)+',\'rejected\')">Reject</button></div></div>').join(''):'No pending submissions.';
+ $('reviews').innerHTML=subs.data.length?subs.data.map(s=>'<div class="review"><b>'+esc(s.tasks?.title||('Task '+s.task_id))+'</b> · '+esc(s.tasks?.company_name||'')+'<br>'+Number(s.accuracy).toFixed(1)+'% accuracy · '+Math.ceil(s.elapsed_seconds/60)+' min<br><p class="muted">'+esc(s.typed_text.slice(0,260))+'</p><div class="row"><button class="primary" onclick="review(\''+s.id+'\',\'approved\')">Approve points</button><button onclick="review(\''+s.id+'\',\'rejected\')">Reject</button></div></div>').join(''):'No pending reviews.';
 }
-async function review(id,decision){const note=prompt('Optional review note:')||'';const {error}=await db.rpc('review_submission',{p_submission_id:id,p_decision:decision,p_note:note});if(error){alert('Review failed: '+error.message);return}await loadAdmin();alert(decision==='approved'?'Approved. Points awarded.':'Submission rejected.')}
+async function review(id,decision){
+ const note=prompt('Optional review note:')||'';const {error}=await db.rpc('review_submission',{p_submission_id:id,p_decision:decision,p_note:note});
+ if(error){alert('Review failed: '+error.message);return}
+ await loadAdmin();alert(decision==='approved'?'Approved. Practice points awarded.':'Submission rejected.');
+}
 async function publishTask(){
- const title=$('newTitle').value.trim(),passage=$('newPassage').value.trim(),pages=Number($('newPages').value),time=Number($('newTime').value),points=Number($('newPoints').value);
- if(!title||!passage||!pages||!time||!points){$('publishMsg').textContent='Complete all task fields.';return}
- const {error}=await db.from('tasks').insert({title,passage,pages,time_limit_minutes:time,points});
- $('publishMsg').textContent=error?'Could not publish task: '+error.message:'Task published successfully.';if(!error){$('newTitle').value='';$('newPassage').value='';await loadAdmin()}
+ const company=$('newCompany').value.trim(),title=$('newTitle').value.trim(),passage=$('newPassage').value.trim(),pages=Number($('newPages').value),time=Number($('newTime').value),points=Number($('newPoints').value);
+ if(!company||!title||!passage||!pages||!time||!points){$('publishMsg').textContent='Complete all research-paper fields.';return}
+ const {error}=await db.from('tasks').insert({company_name:company,title,passage,pages,time_limit_minutes:time,points,task_type:'research_paper',is_published:true});
+ $('publishMsg').textContent=error?'Could not publish paper: '+error.message:'Research paper published successfully.';
+ if(!error){$('newCompany').value='';$('newTitle').value='';$('newPassage').value='';await loadAdmin()}
 }
 db.auth.getSession().then(({data})=>{if(data.session)startApp(data.session.user);else showLanding()});
 </script></body></html>
