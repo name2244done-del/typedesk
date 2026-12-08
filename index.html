@@ -129,6 +129,7 @@ body.login-mode .brand span{color:#668875}body.login-mode .nav button{background
   </div>
  </section>
  <section class="final-cta card"><div><div class="eyebrow">Ready when you are</div><h2>Make your next practice session count.</h2><p class="muted">Sign in to open your EasyTypingJobs workspace.</p></div><button class="primary" onclick="showLogin()">Open my workspace →</button></section>
+<div class="site-footer">EasyTypingJobs · <a href="#" onclick="showUtilityPage('help');return false">Help</a> · <a href="#" onclick="showUtilityPage('privacy');return false">Privacy</a> · <a href="#" onclick="showUtilityPage('terms');return false">Terms</a></div>
 </section>
 \n<section id="loginView" class="login-shell hidden">
  <div class="login-card">
@@ -149,7 +150,7 @@ body.login-mode .brand span{color:#668875}body.login-mode .nav button{background
      <div class="social-icon google-icon" aria-label="Google sign-in option" title="Google"><b>G</b></div>
      <div class="social-icon microsoft-icon" aria-label="Microsoft sign-in option" title="Microsoft"><i></i><i></i><i></i><i></i></div>
     </div>
-    <a class="forgot-link" href="#" onclick="event.preventDefault();$('loginMsg').textContent='For login help or a password reset, please contact your administrator.'">Forgot login or password?</a>
+    <a class="forgot-link" href="#" onclick="event.preventDefault();showUtilityPage('forgot')">Forgot login or password?</a>
    </div>
    <div class="login-bottom">A calm space to practise, learn and improve.</div>
   </div>
