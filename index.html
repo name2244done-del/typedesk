@@ -332,6 +332,13 @@ button{min-height:42px;touch-action:manipulation}
  <section id="page-admin" class="app-page hidden">
   <div class="section"><h2>Admin Control Centre</h2><span class="pill">Admin access</span></div>
   <div class="grid"><div class="card stat"><small>Registered profiles</small><strong id="usersCount">—</strong></div><div class="card stat"><small>Published tasks</small><strong id="tasksCount">—</strong></div><div class="card stat"><small>Pending reviews</small><strong id="reviewsCount">—</strong></div></div>
+  <div class="section"><h2>Create Customer ID</h2></div><div class="card">
+   <p class="muted">Only the administrator can create customer accounts. The system generates a unique Customer ID; set a temporary password and share the login details privately with that customer.</p>
+   <label for="newCustomerName">Customer name</label><input id="newCustomerName" maxlength="80" placeholder="Enter customer name">
+   <label for="newCustomerPassword">Temporary password</label><input id="newCustomerPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+   <button class="primary" id="createCustomerBtn" onclick="createCustomer()">Create Customer ID</button><p id="createCustomerMsg" class="muted" aria-live="polite"></p>
+   <div id="createdCustomerResult" class="notice hidden" aria-live="polite"></div>
+  </div>
   <div class="section"><h2>Review submissions</h2></div><div class="card" id="reviews">Loading…</div>
   <div class="section"><h2>Publish a research paper</h2></div><div class="card">
    <label for="newCompany">Company / research topic</label><input id="newCompany" placeholder="e.g. Renewable energy industry">
@@ -371,12 +378,15 @@ async function login(){
  $('loginMsg').textContent='Signing in…';
  const {data,error}=await db.auth.signInWithPassword({email:code+'@easytypingjobs.invalid',password:pass});
  if(error){$('loginMsg').textContent='Sign in failed. Check your ID and password or contact the administrator.';return}
+ const {data:profile}=await db.from('profiles').select('role,customer_code').eq('user_id',data.user.id).maybeSingle();
+ if(!profile||!profile.customer_code||!(['admin','user'].includes(profile.role))){await db.auth.signOut();$('loginMsg').textContent='This account has not been activated by the administrator.';return}
  await startApp(data.user);
 }
 async function startApp(user){
  currentUser=user;
  const {data:profile,error}=await db.from('profiles').select('*').eq('user_id',user.id).single();
  if(error||!profile){await db.auth.signOut();$('loginMsg').textContent='Your profile is not active yet. Contact the administrator.';return}
+ if(!profile.customer_code||!(['admin','user'].includes(profile.role))){await db.auth.signOut();currentUser=null;currentProfile=null;$('loginMsg').textContent='This account is not authorized. Contact the administrator.';showLogin();return}
  currentProfile=profile;
  $('landingView').classList.add('hidden');$('loginView').classList.add('hidden');$('utilityView').classList.add('hidden');$('appView').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('navHome').classList.add('hidden');$('navLogin').classList.add('hidden');
  $('welcomeName').textContent=profile.display_name||'Learner';$('adminNav').classList.toggle('hidden',profile.role!=='admin');
@@ -446,6 +456,28 @@ async function submitWork(){
  if(error){$('taskMsg').textContent=error.code==='23505'?'This paper was already submitted.':'Submission failed. Please try again.';return}
  closeTask();await loadDashboard();alert('Submitted successfully. Your work is awaiting admin review.');await showAppPage('results');
 }
+
+async function createCustomer(){
+ if(currentProfile?.role!=='admin'){ $('createCustomerMsg').textContent='Administrator access required.';return }
+ const name=$('newCustomerName').value.trim(),password=$('newCustomerPassword').value;
+ if(name.length<2){$('createCustomerMsg').textContent='Enter a valid customer name.';return}
+ if(password.length<8){$('createCustomerMsg').textContent='Password must be at least 8 characters.';return}
+ $('createCustomerBtn').disabled=true;$('createCustomerMsg').textContent='Creating customer account…';$('createdCustomerResult').classList.add('hidden');
+ const {data,error}=await db.functions.invoke('admin-create-customer',{body:{display_name:name,password}});
+ $('createCustomerBtn').disabled=false;
+ if(error){$('createCustomerMsg').textContent='Could not create account: '+(error.message||'Please try again.');return}
+ if(data?.error){$('createCustomerMsg').textContent=data.error;return}
+ $('newCustomerName').value='';$('newCustomerPassword').value='';
+ $('createCustomerMsg').textContent='Customer account created successfully.';
+ $('createdCustomerResult').classList.remove('hidden');
+ $('createdCustomerResult').innerHTML='<b>New Customer ID:</b> <strong>'+esc(data.customer_code)+'</strong><br><small>Share this ID and the password you set with the customer privately.</small><br><button type="button" onclick="copyCustomerId(\''+esc(data.customer_code)+'\')">Copy Customer ID</button>';
+ await loadAdmin();
+}
+async function copyCustomerId(code){
+ try{await navigator.clipboard.writeText(code);$('createCustomerMsg').textContent='Customer ID copied.'}
+ catch{$('createCustomerMsg').textContent='Customer ID: '+code+' (select and copy it manually).'}
+}
+
 async function loadAdmin(){
  const [profiles,tasks,subs]=await Promise.all([
   db.from('profiles').select('user_id'),
