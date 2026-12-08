@@ -17,7 +17,9 @@ create table if not exists public.tasks (
   time_limit_minutes integer not null default 20 check (time_limit_minutes between 1 and 240),
   points integer not null default 10 check (points between 1 and 10000),
   is_published boolean not null default true,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  task_type text not null default 'practice' check (task_type in ('practice','research_paper')),
+  company_name text not null default 'General Practice'
 );
 create table if not exists public.submissions (
   id uuid primary key default gen_random_uuid(),
@@ -108,3 +110,11 @@ select 'Typing Practice '||n,
 1+((n-1)%4),15+((n-1)%4)*10,10+((n-1)%4)*5
 from generate_series(1,24) n
 where not exists(select 1 from public.tasks);
+
+insert into public.tasks(title,passage,pages,time_limit_minutes,points,is_published,task_type,company_name)
+select * from (values
+('Tata Motors: Company Overview','Tata Motors is an Indian automobile company that designs and manufactures a range of vehicles. Its work includes passenger cars, commercial vehicles and mobility solutions. The company is part of the wider Tata Group, whose businesses operate across several industries. Studying an automobile company helps learners understand product design, manufacturing, supply chains, customer needs and the role of technology in transportation. Vehicle makers also consider safety, quality, environmental impact and changing expectations from drivers. This overview is provided as an educational typing passage and is not investment advice.',1,15,10,true,'research_paper','Tata Motors'),
+('Infosys: Technology and Digital Services','Infosys is an Indian information technology company that provides consulting, technology and digital services to organisations. Work in this sector can include software development, cloud computing, data analysis, cybersecurity and business process improvement. Technology service companies often work with clients from different industries and countries. Their teams need communication, problem-solving and continuous learning because software and digital tools change over time. This company overview introduces learners to the information technology services industry and the skills used in modern digital workplaces. It is an educational typing passage and not investment advice.',1,15,10,true,'research_paper','Infosys'),
+('Amul: Cooperative Dairy Model','Amul is a well-known Indian dairy brand associated with the cooperative movement. A cooperative model brings producers together so they can participate in collecting, processing and marketing products. In the dairy sector, this can connect milk producers with chilling centres, processing facilities, distribution networks and consumers. Food businesses must pay attention to quality, hygiene, storage and reliable transportation. Learning about a cooperative dairy organisation helps explain how agriculture, local communities, manufacturing and retail can work together. This overview is an educational typing passage and not investment advice.',1,15,10,true,'research_paper','Amul')
+) as papers(title,passage,pages,time_limit_minutes,points,is_published,task_type,company_name)
+where not exists(select 1 from public.tasks where task_type='research_paper');
